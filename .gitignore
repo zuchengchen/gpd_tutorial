@@ -1,0 +1,27 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Root-level compiled outputs for this project
+/cmdbreak.pdf
+/main.pdf
+
+# Temporary and editor swap files
+*.swp
+*.swo
+*~

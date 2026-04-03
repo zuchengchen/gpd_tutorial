@@ -1,0 +1,886 @@
+\chapter{从会用到用好}\label{ch:use-well}
+\begin{summarybox}
+会敲命令，只能算上手；知道怎么把问题提清楚、怎么拆阶段（phase）、怎么控制研究节奏，才算真正开始把 GPD 用好。
+\end{summarybox}
+\chaptermindmap{从会用到用好}
+  {提清研究目标\\目标、边界、验证一起说}
+  {拆分 phase\\一句话说清产出}
+  {判断阶段是否过大\\别把太多事塞一起}
+  {理解验证的重要性\\结果要经得起检查}
+  {不要把 GPD 当黑箱\\主动追问依据}
+  {让记录可复现\\把关键上下文落文件}
+
+\section{如何提清楚研究目标}
+\term{会用} 和 \term{用好} 的第一个差别，就体现在你如何描述目标。很多初学者一开始写给 GPD 的目标都太像“愿望清单”，而不是“可推进的问题定义”。例如：
+
+\begin{quote}
+我想研究一个很有意思的量子系统，最好还能发论文。
+\end{quote}
+
+这句话不能说错，但它对工作流帮助不大。更好的目标描述，通常至少要补上下面四类信息：
+\begin{itemize}
+  \item 研究对象是什么。
+  \item 当前阶段最关心的问题是什么。
+  \item 暂时不打算做什么。
+  \item 你希望怎样验证结果。
+\end{itemize}
+
+比如可以改写成：
+\begin{quote}
+我想从一维简谐振子开始，先建立无阻尼模型的解析解与能量守恒检查，暂时不引入驱动项和随机噪声；本阶段希望得到清晰推导、基本验证和后续可扩展的项目结构。
+\end{quote}
+
+这类写法的优点是：目标更窄，边界更清楚，验证更容易设计。
+
+\begin{tipbox}
+一个很实用的小技巧是：在目标描述里主动写一句“这一阶段暂时不做什么”。很多跑偏，都是因为没有明确说出“不做”的部分。
+\end{tipbox}
+
+\section{如何拆分阶段（phase）}
+\term{阶段拆分（phase）} 是 GPD 使用体验的分水岭。拆得好，项目会显得很清楚；拆不好，整个工作流会变得又重又乱。
+
+对初学者来说，一个好的研究阶段通常有三个特征：
+\begin{itemize}
+  \item 可以用一句话说明本阶段的产出。
+  \item 有比较明确的完成标志。
+  \item 验证目标能够跟着一起说出来。
+\end{itemize}
+
+\begin{longtable}{p{0.34\textwidth}p{0.56\textwidth}}
+\toprule
+不太理想的阶段表述 & 更合适的阶段表述 \\
+\midrule
+研究谐振子的所有内容 & 建立无阻尼谐振子的基本方程、解析解与能量守恒检查 \\
+完成整个数值项目 & 先验证最小模型在给定参数范围内的数值稳定性 \\
+把论文全部写完 & 先根据前 3 个阶段的结果生成论文初稿结构 \\
+\bottomrule
+\end{longtable}
+
+如果你总觉得某个阶段越写越大，可以试着问自己三个问题：
+\begin{enumerate}
+  \item 这一阶段最小可交付成果是什么？
+  \item 如果现在只做一半，哪一半最值得先做？
+  \item 哪些内容应该留给下一阶段？
+\end{enumerate}
+
+\section{如何判断一个阶段（phase）是否过大}
+最常见的征兆包括：
+\begin{itemize}
+  \item 你一句话说不清该阶段完成后到底多了什么。
+  \item 计划里既有理论推导，又有大规模数值，又有论文写作。
+  \item 验证要求多到自己都记不住。
+  \item 每次讨论这个阶段，边界都在往外扩。
+\end{itemize}
+
+这时最好的做法通常不是硬执行，而是退回去重新讨论或重拆。GPD 的价值之一，就是允许你明确地把这一步做出来，而不是假装问题本来就定义得很完美。
+
+\section{如何理解验证的重要性}
+很多人第一次用 GPD 时，最容易低估的就是验证环节。因为和“生成一段看起来很像样的推导”相比，验证往往更慢，也更不那么“有戏剧性”。但在物理研究里，真正拉开质量差距的地方，往往恰恰是验证。
+
+你可以把验证理解成“故意为自己的结果找麻烦”。常见的验证问题包括：
+\begin{itemize}
+  \item 量纲对不对。
+  \item 极限情形对不对。
+  \item 符号约定前后是否一致。
+  \item 数值结果是否稳定。
+  \item 前后阶段的结论有没有互相打架。
+\end{itemize}
+
+如果没有这一层，很多结果会停留在“读起来像对”的水平。GPD 官方把 Verify 放进四段式主工作流，不是形式主义，而是因为这一步对研究可靠性真的很重要。
+
+\begin{errorbox}
+不要把 \cmd{verify-work} 看成“做完了顺手点一下”的礼节性操作。真正有价值的验证，常常会迫使你回退并修改前面的计划或结论。
+\end{errorbox}
+
+\section{如何避免把 GPD 当黑箱}
+\term{把 GPD 当黑箱}，通常有两种表现：
+\begin{itemize}
+  \item 只关心最终输出，不关心它中间是怎么拆、怎么验证的。
+  \item 一旦输出看起来复杂，就默认它一定更可靠。
+\end{itemize}
+
+避免这件事的最好方法，不是拒绝用 GPD，而是养成三个习惯：
+\begin{enumerate}
+  \item 经常回看 \filefmt{PROJECT.md}、\filefmt{ROADMAP.md}、\filefmt{STATE.md}。
+  \item 在计划阶段就要求写清验证目标。
+  \item 对关键结果主动追问“依据是什么，检查过什么”。
+\end{enumerate}
+
+换句话说，GPD 最适合与你一起“组织研究”，但不应该替代你对研究质量的判断。
+
+\section{如何让研究记录更可复现}
+对零基础读者来说，“可复现”听起来可能像一个很大的词。先别把它想得太复杂。最朴素的可复现，就是过几天以后你还能看懂当初自己做了什么，别人接手时也不至于完全摸黑。
+
+在 GPD 语境下，下面这些习惯会很有帮助：
+\begin{itemize}
+  \item 不跳过项目文件和状态文件。
+  \item 不把关键假设只留在聊天里。
+  \item 让阶段的产出尽量落成文档、脚本或明确记录。
+  \item 让验证结论能被回看，而不是只存在于当时的一次对话。
+\end{itemize}
+
+\begin{recapbox}
+从会用到用好的关键，不在于记住更多命令，而在于更会定义目标、拆阶段、安排验证，并主动维护可回看的研究记录。
+\end{recapbox}
+
+\chapter{进阶能力}\label{ch:advanced}
+\begin{summarybox}
+GPD 的进阶能力并不是“新手必须马上精通的内容”，但知道它们存在，会帮助你在项目变复杂时少走很多弯路。
+\end{summarybox}
+\chaptermindmap{进阶能力}
+  {profile 与 tier\\任务形态决定配置}
+  {\shortstack[l]{\filefmt{.gpd/}\\\filefmt{config.json}}\\项目级模型偏好}
+  {settings 入口\\统一工作流默认值}
+  {\cmd{gpd validate}\\自动化检查工具箱}
+  {\cmd{gpd observe} / \cmd{gpd trace}\\项目与计划追踪}
+  {\cmdsplit{gpd paper-}{build}\\论文骨架生成}
+
+\section{研究模式（profile）与档位覆盖（tier override）}
+\begin{itemize}
+  \item \term{研究模式（profile）} 更像是“工作风格预设”。
+  \item \term{档位覆盖（tier override）} 更像是“能力档位到具体模型的映射”。
+\end{itemize}
+
+根据官方 README，GPD 提供的研究模式（profile）包括：
+\begin{itemize}
+  \item \cmd{deep-theory}
+  \item \cmd{numerical}
+  \item \cmd{exploratory}
+  \item \cmd{review}
+  \item \cmd{paper-writing}
+\end{itemize}
+
+如果用最直观的话说，它们大致对应的是：更偏理论推导、更偏数值研究、更偏探索发散、更偏审查复核、更偏论文写作。
+
+另一方面，官方 README 还说明，GPD 会把各运行环境原生模型映射到三个档位（tier）：
+\begin{itemize}
+  \item \cmd{tier-1}：最高能力
+  \item \cmd{tier-2}：平衡默认
+  \item \cmd{tier-3}：更快或更省
+\end{itemize}
+
+\begin{notebox}
+对初学者来说，最稳妥的建议通常是：先用默认设置，等你真正理解了自己的任务节奏以后，再考虑切换研究模式或调整档位。不要把“先调模型”误以为是“先学会 GPD”的必要前提。
+\end{notebox}
+
+\section{\filefmt{.gpd/config.json}}
+\filefmt{.gpd/config.json} 可以理解成项目级配置文件。根据官方 README，按项目设置的档位覆盖就写在这里的 \cmd{model\_overrides} 字段下。
+
+官方 README 还给出了一个典型结构，核心意思可以概括为：
+\begin{itemize}
+  \item \cmd{model\_profile} 记录当前选用的研究模式。
+  \item \cmd{model\_overrides} 允许你为不同运行环境指定各自的 \cmd{tier-1}、\cmd{tier-2}、\cmd{tier-3} 映射。
+\end{itemize}
+
+官方说明的可用运行环境键名包括：
+\begin{itemize}
+  \item \cmd{claude-code}
+  \item \cmd{codex}
+  \item \cmd{gemini}
+  \item \cmd{opencode}
+\end{itemize}
+
+如果你当前主要在 Codex 下使用 GPD，那么官方 README 还给出了面向 OpenAI 托管 Codex 的推荐档位映射：
+\begin{itemize}
+  \item \cmd{tier-1 = gpt-5.4}
+  \item \cmd{tier-2 = gpt-5.4-mini}
+  \item \cmd{tier-3 = gpt-5.4-nano}
+\end{itemize}
+
+这并不意味着你必须现在就手改配置。更适合新手的思路是：先知道这个文件存在，知道它是“项目级模型偏好”的位置，等真正有需要时再谨慎修改。
+
+\section{什么时候值得打开 \cmd{settings}}
+如果你已经出现下面这些需求，就可以考虑去看 \cmd{settings}：
+\begin{itemize}
+  \item 想统一工作流偏好，而不是每次临时说明。
+  \item 想切换研究模式。
+  \item 想调整档位相关设置。
+  \item 想配置一些和研究节奏、验证偏好有关的默认行为。
+\end{itemize}
+
+但如果你现在还在第一遍上手，\cmd{settings} 更适合作为“知道有这个入口”，而不是“立刻大改一通”的地方。
+
+\section{validate、observe、trace 和 paper-build}
+这一组能力和前面那些在运行环境内直接使用的命令不太一样。它们属于官方 README 所说的\term{高级命令行工具（Advanced CLI Utilities）}，也就是单独的 \cmd{gpd} 命令行工具，更偏向自动化检查、调试和产物构建。
+
+\subsection*{\cmd{gpd validate}}
+根据官方 README，\cmd{gpd validate} 下包含一整组机器可读的验证命令，例如：
+\begin{itemize}
+  \item \cmd{gpd validate consistency}
+  \item \cmd{gpd validate command-context}
+  \item \cmd{gpd validate project-contract}
+  \item \cmd{gpd validate review-contract}
+  \item \cmd{gpd validate review-preflight}
+  \item \cmd{gpd validate plan-contract}
+  \item \cmd{gpd validate summary-contract}
+  \item \cmd{gpd validate verification-contract}
+  \item \cmd{gpd validate review-ledger}
+  \item \cmd{gpd validate referee-decision}
+  \item \cmd{gpd validate reproducibility-manifest}
+  \item \cmd{gpd validate paper-quality}
+\end{itemize}
+
+对初学者来说，不需要一开始就把这些子命令背熟。先理解它们的共同作用更重要：\term{它们更像自动化检查工具，而不是你平时在运行环境里做研究对话时反复输入的主命令}。它们特别适合在系统终端里做“正式核查”，例如检查某条命令在当前目录里是否能用、某个计划契约是否完整、稿件质量清单是否达标、审稿决策记录是否自洽。
+
+\begin{longtable}{L{0.4\textwidth}L{0.42\textwidth}}
+\toprule
+子命令 & 更自然的使用场景 \\
+\midrule
+\cmd{gpd validate consistency} & 想先做一次整体一致性与项目健康核查时使用。它更像“总巡检”。 \\
+\cmd{gpd validate command-context <command>} & 不确定某条命令在当前目录中能不能安全执行时先跑它。很适合排错。 \\
+\cmd{gpd validate project-contract <file>} & 在根据项目范围定义继续生成下游产物前，先检查 contract 文件是否合格。 \\
+\cmd{gpd validate review-contract <command>} & 想知道某个审稿或发布流程到底要求哪些结构化输入时使用。 \\
+\cmd{gpd validate review-preflight <command>} & 正式发起评审、回应审稿或发布前，先做前置条件体检。 \\
+\cmd{gpd validate paper-quality <file>} & 你已经有论文质量清单或结构化 manifest，想让机器先打一轮保守分数时使用。 \\
+\cmd{gpd validate plan-contract <PLAN.md>} & 刚生成或修改过某个计划文件，想检查 frontmatter 和 contract 有没有写乱。 \\
+\cmd{gpd validate summary-contract <SUMMARY.md>} & 想确认某个 summary 文件中的结果陈述是否和约定 contract 对得上。 \\
+\cmd{gpd validate verification-contract <VERIFICATION.md>} & 想检查 verification 文件是否真的在验证它声称验证的内容。 \\
+\cmd{gpd validate review-ledger <file>} & 在 staged peer review 结束后，想确认问题账本是否完整、自洽。 \\
+\cmd{gpd validate referee-decision <file>} & 在准备形成审稿结论时，想确认最终 recommendation 是否满足硬门槛。 \\
+\cmd{gpd validate reproducibility-manifest <file>} & 在你需要强调复现性时，检查复现实验清单是否达到 review-ready 水平。 \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}
+如果你不知道应该从哪条 \cmd{gpd validate ...} 开始，最保守的顺序通常是先跑 \cmd{consistency} 看整体。再根据你当前手里的具体文件，决定是否继续检查 plan、summary、verification 或 paper-quality。
+\end{tipbox}
+
+\subsection*{\cmd{gpd observe} 与 \cmd{gpd trace}}
+官方 README 说明，GPD 会把项目级可观测性记录保存在 \filefmt{.gpd/observability/} 下，把计划级追踪记录保存在 \filefmt{.gpd/traces/} 下。对应的命令包括：
+\begin{itemize}
+  \item \cmd{gpd observe sessions}
+  \item \cmd{gpd observe show}
+  \item \cmd{gpd observe event}
+  \item \cmd{gpd trace start}
+  \item \cmd{gpd trace log}
+  \item \cmd{gpd trace stop}
+  \item \cmd{gpd trace show}
+\end{itemize}
+
+如果你把 GPD 只当成“会话工具”，这些能力会显得陌生；但如果你把它当成长期研究系统，就会明白这些记录对调试、回溯和事后复盘其实很有价值。\cmd{observe} 更偏项目级事件台账，\cmd{trace} 更偏某个 plan 的局部执行追踪；两者一起用，会比单看聊天记录更容易定位问题。
+
+\begin{longtable}{L{0.4\textwidth}L{0.42\textwidth}}
+\toprule
+子命令 & 更自然的使用场景 \\
+\midrule
+\cmd{gpd observe sessions} & 你想先看这个项目记录过哪些 observability 会话，适合做总体浏览。 \\
+\cmd{gpd observe show} & 你已经知道自己要看哪类事件，想按 session、phase、command 等条件过滤时使用。 \\
+\cmd{gpd observe event <category> <name>} & 你想手动补记一条结构化事件，例如标出一次关键决策、失败或人工干预。 \\
+\cmd{gpd trace start <phase> <plan>} & 你准备跟踪某个具体计划的执行过程时，用它开始一段局部 trace。 \\
+\cmd{gpd trace log <event>} & trace 已经开始后，继续把关键事件按时间顺序记进去。 \\
+\cmd{gpd trace stop} & 这段局部跟踪已经够了，准备收束 trace 会话时使用。 \\
+\cmd{gpd trace show} & 回看某个 plan 的 trace 记录，特别适合调试和事后复盘。 \\
+\bottomrule
+\end{longtable}
+
+\begin{notebox}
+\cmd{observe} 适合记录“项目层面发生了什么”，\cmd{trace} 更适合回答“某个具体 plan 当时是怎么跑的”。如果你只是想恢复整体上下文，先看 \cmd{observe} 往往更顺；如果你已经锁定某个 plan 出问题，再去看 \cmd{trace} 会更有针对性。
+\end{notebox}
+
+\subsection*{\cmd{gpd paper-build}}
+官方 README 还列出了：
+\begin{lstlisting}[style=shellstyle]
+gpd paper-build [PAPER-CONFIG.json] [--output-dir ...]
+\end{lstlisting}
+
+它的作用是根据 \filefmt{paper/PAPER-CONFIG.json} 生成标准论文骨架，并产出 \filefmt{main.tex}、参考文献相关文件以及论文产物清单。
+
+这一能力非常适合已经进入论文组织阶段的项目，但对第一次上手 GPD 的读者来说，可以先记住一句话：\term{这是更偏“把论文工程化”的能力，不是刚装好 GPD 就必须学会的第一件事}。更具体地说，它最适合下面这些情境：
+\begin{itemize}
+  \item 你已经有比较清楚的论文结构和输入材料，想正式落成一个 manuscript scaffold。
+  \item 你希望论文骨架、参考文献工件和产物清单按统一方式生成。
+  \item 你不想从空白 \filefmt{main.tex} 开始手搭论文工程。
+\end{itemize}
+
+\begin{tipbox}
+对初学者来说，一个很稳妥的顺序通常是：先把 \cmd{write-paper}、\cmd{peer-review}、\cmd{respond-to-referees} 这些运行环境内命令用顺。等这条主线跑顺以后，再考虑什么时候要上 \cmd{gpd paper-build} 把论文工程正式结构化。
+\end{tipbox}
+
+\subsection*{哪些值得尽早知道，哪些可以先跳过}
+\begin{longtable}{p{0.34\textwidth}p{0.5\textwidth}}
+\toprule
+能力 & 对初学者的建议 \\
+\midrule
+\cmd{set-profile}、\cmd{settings} & 值得知道入口，但先少改。 \\
+\filefmt{.gpd/config.json} & 值得知道位置与用途，先不急着手调。 \\
+\cmd{gpd validate consistency} & 值得知道它存在，后期排查项目状态时很有帮助。 \\
+\cmd{gpd observe}、\cmd{gpd trace} & 可以先知道概念，项目复杂后再深入。 \\
+\cmd{gpd paper-build} & 如果你当前重点不是论文工程，可以先跳过。 \\
+\bottomrule
+\end{longtable}
+
+\begin{recapbox}
+进阶能力的学习顺序最好是：先知道它们存在，再按项目需要逐步接触。不要因为 README 里列了很多高级命令，就误以为必须一次学完。
+\end{recapbox}
+
+\chapter{论文与产出}\label{ch:paper}
+\begin{summarybox}
+研究并不在“得到一个看起来不错的结果”时结束。很多时候，更困难的部分是把结果整理成论文、回应审稿意见并输出可提交的材料。本章将把研究流程和写作流程接起来。
+\end{summarybox}
+\chaptermindmap{论文与产出}
+  {从结果到草稿\\先做对再讲清楚}
+  {\cmd{write-paper}\\组织论文结构}
+  {\cmd{peer-review}\\审查论证与支撑材料}
+  {\cmdsplit{respond-to-}{referees}\\结构化回应修改}
+  {\cmdsplit{arxiv-}{submission} /\\ \cmd{export}\\校验、打包、导出}
+  {研究流程接写作流程\\前面的痕迹会回流到文稿}
+
+\section{从研究结果到论文草稿}
+\cmd{write-paper} 这类命令之所以重要，不是因为“它能帮你写字”，而是因为它会把前面的研究产物组织进论文结构。对新手来说，最容易忽视的一点是：如果前面没有留下清楚的阶段结果、验证记录和项目脉络，后面写论文会非常痛苦。
+
+比较自然的顺序通常是：
+\begin{enumerate}
+  \item 先完成若干关键阶段。
+  \item 做必要的验证。
+  \item 回头整理研究结论与局限。
+  \item 再进入论文草稿生成。
+\end{enumerate}
+
+也就是说，论文不是研究的替代品，而是研究结果的组织形式。
+
+\section{\cmd{write-paper} 与 \cmd{peer-review}}
+\cmd{write-paper} 的官方定位是：从研究结果结构化地写出一篇物理论文。\cmd{peer-review} 的官方定位则是：在当前 GPD 项目中，对稿件和支撑研究产物做分阶段的六轮同行评审。
+
+这两条命令连在一起时，最值得建立的认识是：
+\begin{itemize}
+  \item \cmd{write-paper} 不是只在润色文字，它依赖前面研究阶段留下的内容。
+  \item \cmd{peer-review} 也不是只改文风，它关注的是论证、支撑材料、研究痕迹和是否过度宣称。
+\end{itemize}
+
+官方 README 还给出了典型出版循环的一部分：
+\begin{lstlisting}[style=shellstyle]
+/gpd:write-paper -> /gpd:peer-review -> /gpd:respond-to-referees -> /gpd:arxiv-submission
+\end{lstlisting}
+
+虽然上面示例用的是 Claude Code / Gemini CLI 风格，但流程思路对其他运行环境也是一样的。
+
+\begin{tipbox}
+如果你担心“我还没准备好写全文”，那就先把这两条命令理解成“帮助你把研究结果组织成可评审的稿件”，而不是必须一步到位产出最终投稿版。
+\end{tipbox}
+
+\section{\cmd{respond-to-referees} 与 \cmd{arxiv-submission}}
+\cmd{respond-to-referees} 的价值在于：它帮助你把审稿意见的回应变成结构化、可追踪的修改流程，而不是零散地东改一句、西补一段。\cmd{arxiv-submission} 的价值则在于：在真正提交前，先对论文材料做校验和打包准备。
+
+这两个命令放在一起理解时，可以把它们看成“论文后处理阶段”的核心部分：
+\begin{itemize}
+  \item 前者偏向回应与修订。
+  \item 后者偏向检查与交付。
+\end{itemize}
+
+对初学者来说，一个非常重要的边界是：\term{不要过早进入投稿包装流程}。如果研究主线还没稳、验证还没做够，太早追求“提交格式正确”并不会让内容本身更可靠。
+
+\section{\cmd{export --format latex} 可以用来做什么}
+官方 README 在可视化与导出类命令中列出了：
+\begin{lstlisting}[style=shellstyle]
+export --format {html,latex,zip,all}
+\end{lstlisting}
+
+这意味着 GPD 也支持把研究结果导出为 LaTeX 等格式。对本教程的读者来说，这件事值得知道，因为它把“研究记录”和“论文材料”之间的距离进一步缩短了。
+
+\section{研究流程与写作流程如何衔接}
+最实用的理解方式是：
+\begin{itemize}
+  \item 前半程重点是把研究做对。
+  \item 后半程重点是把研究讲清楚。
+\end{itemize}
+
+GPD 的优势在于，它并不强迫你在这两者之间完全断开。前面各阶段留下的结构化产物、验证结果和状态记录，后面都可能成为写作和评审的基础。
+
+\begin{recapbox}
+论文与产出这一章最重要的结论是：写作不是和研究脱节的独立任务，而是建立在前面有组织、有验证的研究流程之上的。
+\end{recapbox}
+
+\chapter{高级配置与运行环境实战}\label{ch:runtime-ops}
+\begin{summarybox}
+当你开始同时面对运行环境、模型档位、项目级配置和长期项目维护时，GPD 就不再只是“会敲几条命令”的问题，而更像一套研究基础设施。本章的目标，是帮你建立更接近精通者的判断：什么时候该改配置，先改哪一层，怎样把每次变更都控制在可验证、可回退的范围内。
+\end{summarybox}
+\chaptermindmap{高级配置与运行环境实战}
+  {高档位不等于精通\\关键是资源调度}
+  {四层排障\\runtime、模型、工作流、产物}
+  {何时调 profile / tier\\任务形态变了再动}
+  {保守修改 \filefmt{config.json}\\一次只改一类变量}
+  {多 runtime 防漂移\\主环境优先、切换留痕}
+  {变更后验证与回退\\最小实验法兜底}
+
+\section{精通不等于把模型一股脑调到最高}
+很多人一进入“高级使用”阶段，第一反应就是把档位全调到最强。这样做有时确实能提高单次输出质量，但它并不自动等于更高水平的使用。更成熟的判断通常是：\term{把高能力资源留给真正不可替代的节点，把可批量、可回看的部分交给更稳妥的工作流和更清楚的验证。}
+
+比如下面这些任务，就不一定都需要同样高的能力配置：
+\begin{itemize}
+  \item 讨论阶段边界，与真正执行关键推导，不是同一类工作。
+  \item 设计参数扫描方案，与批量跑完扫描，也不是同一类工作。
+  \item 论文成稿前的终审，与日常上下文恢复，同样不该使用完全一样的成本结构。
+\end{itemize}
+
+所以，精通更像是一种\term{资源调度能力}：你知道哪里值得上高档位，哪里更该依赖结构化记录、验证链和可回退操作。
+
+\section{先把问题拆成四层，再决定怎么排障}
+一旦项目变复杂，最怕的不是遇到问题，而是连问题属于哪一层都分不清。比较稳妥的做法，是先把故障分层，再决定下一步。
+
+\begin{longtable}{L{0.16\textwidth}L{0.28\textwidth}L{0.2\textwidth}L{0.22\textwidth}}
+\toprule
+层级 & 常见表现 & 先查哪里 & 更自然的动作 \\
+\midrule
+运行环境层 & help 不识别、前缀混乱、你以为自己在 Codex 其实不在 & 当前运行环境、命令前缀、系统终端与聊天窗口是否混用 & 先回到 help，重新确认 runtime 身份与前缀规则。 \\
+模型 / API 层 & 命令能进，但真正执行时失败、卡住或表现明显异常 & 提供商配置、鉴权、网络与端点设置 & 先排模型侧，再怀疑 GPD；不要把两层故障混成一团。 \\
+GPD 工作流层 & project-required 命令跑不起来、 phase 状态奇怪、计划与当前项目脱节 & \filefmt{PROJECT.md}、\filefmt{STATE.md}、\filefmt{ROADMAP.md}、\cmd{health}、\cmd{progress} & 先恢复项目上下文，再决定是否同步状态或重做计划。 \\
+研究产物层 & 结果前后打架、结论漂移、旧结论被新修改带坏 & \filefmt{PLAN.md}、\filefmt{VERIFICATION.md}、\filefmt{SUMMARY.md}、trace 与决策记录 & 用 \cmd{verify-work}、\cmd{regression-check}、\cmd{compare-results} 去查“证据链”，而不是只盯聊天输出。 \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}
+把问题先分层，是精通者和初学者很容易拉开差距的地方。初学者常常一出错就全部重来；而经验更成熟的人，会先判断“这是 runtime 问题、模型问题、工作流问题，还是研究结果本身的问题”。
+\end{tipbox}
+
+\section{什么时候值得调整 profile 与 tier}
+真正值得改 profile 和 tier 的场景，通常不是“我想看看有没有更神奇的输出”，而是“我的任务形态已经变了，默认配置不再匹配”。下面这张表可以作为一个更成熟的起点。
+
+\begin{longtable}{L{0.22\textwidth}L{0.18\textwidth}L{0.24\textwidth}L{0.22\textwidth}}
+\toprule
+场景 & 更自然的 profile 倾向 & 档位策略 & 最重要的提醒 \\
+\midrule
+题目还在摸路、需要先发散再收敛 & \cmd{exploratory} & 讨论与预研用平衡档位即可，真正定方向时再上高档位 & 不要把“更会发散”误认为“更可靠”。 \\
+关键理论推导、阶段性总结、严格复核 & \cmd{deep-theory} 或 \cmd{review} & 把高档位留给计划、推导审查和验证结论 & 越关键的结论，越不能只靠一次漂亮输出。 \\
+参数扫描、数值实验、批量比较 & \cmd{numerical} & 方案设计与结果解释可用高档位，批量执行可更节制 & 把预算留给“设计”和“解释”，不是每一条批量记录。 \\
+论文组织、回应审稿、结构整理 & \cmd{paper-writing} 或 \cmd{review} & 写作骨架与终稿检查可更强，日常润色可更平衡 & 写得顺不等于论证已经成立。 \\
+\bottomrule
+\end{longtable}
+
+更实用的判断标准是：
+\begin{itemize}
+  \item 如果问题是“方向不清”，优先调 profile，而不是乱改一堆 tier。
+  \item 如果问题是“关键节点质量不够”，优先把高档位集中到少数关键步骤。
+  \item 如果问题是“项目太贵或太慢”，先检查是否把高能力浪费在了可批量、可模板化的环节。
+\end{itemize}
+
+\section{修改 \filefmt{.gpd/config.json} 的保守流程}
+\filefmt{.gpd/config.json} 很有用，但它也是最容易让高级用户“越改越乱”的地方。更稳妥的做法不是频繁调，而是像做实验一样调。
+
+\begin{enumerate}
+  \item 先写清楚这次修改是为了解决什么问题，例如“关键推导质量不稳”或“批量任务成本太高”。
+  \item 一次只改一类变量。不要同时改 profile、tier 映射和工作流习惯。
+  \item 先用一个小 phase、一个短任务或一个局部验证动作试改，不要直接把整个里程碑都押上去。
+  \item 修改后，先回看 \cmd{progress} 和 \cmd{health}，再针对关键结果做最小验证，例如 \cmd{verify-work} 或 \cmd{regression-check}。
+  \item 如果行为明显变差，就回退，而不是继续在坏配置上叠加更多补丁。
+\end{enumerate}
+
+\begin{errorbox}
+高级用户最常见的配置失误，是在一次排障里同时改太多东西。等结果变糟后，你已经分不清到底是哪一步造成了问题。
+\end{errorbox}
+
+\section{多运行环境协作时，如何避免漂移}
+GPD 支持多种运行环境，这很强大，但也意味着你更容易制造漂移。更成熟的用法通常遵循四个原则：
+\begin{itemize}
+  \item 先选一个主运行环境，让大多数项目级记录都围绕它形成习惯。
+  \item 把其他运行环境视作“有明确用途的补充”，而不是随手切来切去。
+  \item 比较不同运行环境时，优先比较产物质量、验证结果和维护成本，而不是单次回答的语气。
+  \item 只要发生了重要配置调整或运行环境切换，就把理由写进 \cmd{decisions} 或状态记录里。
+\end{itemize}
+
+对团队协作尤其如此。真正危险的情况往往不是“有人用了不同 runtime”，而是没有人把这件事记录下来，结果后面的人看着同一个项目，却以为大家一直在同一种工作模式下推进。
+
+\begin{recapbox}
+进入精通阶段以后，配置不再只是“我喜欢哪个模型”的偏好题，而是研究系统设计的一部分。更成熟的原则是：先分层定位问题，再做最小变更，再用验证和回退能力兜底。
+\end{recapbox}
+
+\begin{notebox}
+如果你希望看到可以直接对照理解的项目级配置样例，可以跳到附录 \ref{app:config-examples}。那里会给出几种典型项目形态下的 \filefmt{.gpd/config.json} 示例与使用提醒。
+\end{notebox}
+
+\chapter{接管已有项目与复杂项目维护}\label{ch:takeover}
+\begin{summarybox}
+从零开一个项目，和接管一个已经跑了几周甚至几个月的项目，是两种完全不同的能力。前者考验你能不能起步，后者考验你能不能在信息不完整、记录不整齐、结论已部分沉淀的情况下，重新建立可信的主线。本章讨论的，就是这种更接近真实研究现场的精通能力。
+\end{summarybox}
+\chaptermindmap{接管已有项目与复杂项目维护}
+  {接手先问五个问题\\先弄清目标与风险}
+  {第一天体检顺序\\map、progress、show、health}
+  {先盘点证据\\目标、状态、脚本、图表}
+  {路线图变了怎么办\\选对 add、insert、revise}
+  {Git 是研究记忆\\留版本锚点}
+  {三个常见误区\\别带错上下文继续冲}
+
+\section{接手时先回答五个问题}
+一接到已有项目，很多人最想做的事情是立刻执行下一步。但更成熟的顺序通常是，先逼自己回答下面五个问题：
+\begin{enumerate}
+  \item 这个项目当前声称的主目标到底是什么？
+  \item 哪些结果已经验证过，哪些只是中间草稿？
+  \item 当前路线图里，哪些 phase 真正完成了，哪些只是名义上存在？
+  \item 这个项目有哪些关键记号、约定、数据口径或模型假设？
+  \item 如果我现在立刻继续执行，最可能把哪里带偏？
+\end{enumerate}
+
+这五个问题看起来慢，但其实是在帮你避免最昂贵的错误：\term{带着错上下文继续往前冲。}
+
+\section{接管第一天的推荐顺序}
+如果这是一个已有目录，第一天最自然的节奏通常更像“体检”，而不是“开工”。可以把它理解成下面这样的顺序：
+
+\begin{lstlisting}[style=shellstyle]
+pwd
+ls
+git status
+$gpd-map-research .
+$gpd-progress
+$gpd-show-phase N
+$gpd-health
+\end{lstlisting}
+
+这里的含义分别是：
+\begin{itemize}
+  \item 先确认你真的在正确目录里。
+  \item 如果项目受 Git 管理，先看工作区是否干净，避免把旧修改误当成当前主线。
+  \item 用 \cmd{map-research} 获取总体地图，而不是先盯住某个局部文件。
+  \item 用 \cmd{progress} 看系统认为项目推进到了哪里。
+  \item 用 \cmd{show-phase N} 定点查看你最关心的阶段。
+  \item 最后用 \cmd{health} 做一次结构和状态体检。
+\end{itemize}
+
+\begin{notebox}
+这里的 \cmd{N} 不一定非得是 1。更成熟的做法是：先从当前正在推进或最近刚出问题的那个 phase 看起。
+\end{notebox}
+
+\section{先盘点证据，再决定是否执行}
+接管复杂项目时，你真正缺的往往不是“下一条命令”，而是“我到底能信哪些材料”。比较稳妥的做法，是先做一轮证据盘点。
+
+\begin{longtable}{L{0.24\textwidth}L{0.24\textwidth}L{0.32\textwidth}} 
+\toprule
+材料类型 & 你想从中确认什么 & 为什么它对接管很重要 \\
+\midrule
+\filefmt{PROJECT.md} / \filefmt{REQUIREMENTS.md} & 项目目标、边界、最低验收标准 & 没有这两份材料，后面很容易只看动作，不看目标。 \\
+\filefmt{ROADMAP.md} / \filefmt{STATE.md} & 主线如何拆、当前推进到哪里 & 它们决定你是在继续推进、补验证，还是需要先修路线图。 \\
+代码、脚本、笔记本、推导文档 & 真正已经做过什么 & 这些产物比聊天印象更可靠。 \\
+图表、数据、数值结果 & 项目最容易被误读的成果部分 & 没有上下文的图表，常常最像结果，也最容易骗到人。 \\
+草稿、汇报材料、回复审稿记录 & 项目对外是怎么讲自己的 & 这些材料能暴露出哪些结论已经被宣称，哪些仍在内部阶段。 \\
+决策、todo、trace、observability 记录 & 当时为什么那样做 & 它们帮你区分“随手试过”和“有理由地做过”。 \\
+\bottomrule
+\end{longtable}
+
+\section{路线图变了，应该动哪条命令}
+复杂项目里，真正难的不是“会不会新增工作”，而是“新增工作时还能不能保持主线清楚”。下面这张表比较适合当成决策准绳。
+
+\begin{longtable}{L{0.18\textwidth}L{0.24\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 更适合的情况 & 不该拿来做什么 & 一个判断提示 \\
+\midrule
+\cmd{add-phase} & 当前里程碑尾部需要自然延长 & 临时记录灵感 & 如果它真是主线的一部分，才值得进路线图。 \\
+\cmd{insert-phase} & 两个既有阶段之间出现必须补的一块关键工作 & 到处塞小数 phase 以掩盖规划混乱 & 只有当“不补这一块就无法继续”时才值得插入。 \\
+\cmd{revise-phase} & 旧阶段结论需要正式修订替换 & 偷偷抹平历史错误 & 精通者更重视可追踪修订，而不是伪装“从来没错过”。 \\
+\cmd{merge-phases} & 两个阶段在产物和目标上已经高度重叠 & 只因为嫌编号麻烦就乱合并 & 合并前先看验证结论会不会被冲淡。 \\
+\cmdsplit{plan-milestone-}{gaps} & 审计后发现缺口明确，但主线不需要重写 & 用补洞命令重做整个项目规划 & 它最适合 closing gaps，而不是推倒重来。 \\
+\bottomrule
+\end{longtable}
+
+\section{把 Git 当作研究记忆，而不是只当备份}
+前面我们只把 Git 当作基础依赖提到过；但到了精通阶段，它会开始变成你的研究记忆系统之一。你不一定要立刻学成 Git 专家，但至少建议建立下面这些习惯：
+\begin{itemize}
+  \item 在做高风险修改、配置切换或假设分支试验前，先留下一个清楚的 Git 检查点。
+  \item 提交信息里尽量写出 phase、计划或验证上下文，而不只是“update”。
+  \item 如果你开了 \cmd{branch-hypothesis}，最好也让版本控制层面能对应出这条实验支线。
+  \item 不要长期放任自己处在“有很多未解释改动”的工作区里，因为这会直接抬高接管和回退成本。
+  \item 到了里程碑、投前评审或大修节点，最好有一个可以明确回看的版本锚点。
+\end{itemize}
+
+\section{接管复杂项目时最常见的三个误区}
+\begin{errorbox}
+\begin{itemize}
+  \item 误区一：一看懂大概方向，就立刻 \cmd{execute-phase}。更成熟的做法是先补证据链，再执行。
+  \item 误区二：把 \filefmt{ROADMAP.md} 当成绝对真相，而不去核对实际产物。路线图记录的是计划，不一定等于现实。
+  \item 误区三：看到已有结论就默认记号、假设和数据口径都一致。复杂项目最容易在这些“看起来像细节”的地方失控。
+\end{itemize}
+\end{errorbox}
+
+\begin{recapbox}
+接管已有项目，是精通阶段最关键的分水岭之一。更成熟的顺序是：先建立可信的当前状态图，再决定是否继续执行；先盘点证据，再动路线图；先留下版本锚点，再做高风险尝试。
+\end{recapbox}
+
+\begin{notebox}
+如果你想看一个从目录体检、\cmd{map-research}、\cmd{progress}、\cmd{show-phase}、\cmd{health} 一路走到接管决策的完整示例，可以跳到附录 \ref{app:takeover-case}。
+\end{notebox}
+
+\chapter{验证设计、可观测性与专家工作法}\label{ch:expert-ops}
+\begin{summarybox}
+真正走向精通以后，最重要的变化不是“记住了更多命令”，而是开始把验证、记录、分支和回归检查当成研究设计的一部分，而不是事后补丁。本章想讲清楚的，就是这种更像“研究操作系统”的用法。
+\end{summarybox}
+\chaptermindmap{验证设计、可观测性\\与专家工作法}
+  {验证前置到 plan\\先定义 claim 与失败信号}
+  {建立分层验证链\\假设、量纲、极限、回归}
+  {phase 验证合同\\先写清要证什么}
+  {\cmd{observe} / \cmd{trace} / \cmd{decisions}\\降低恢复成本}
+  {假设分支要克制\\不是越多越好}
+  {是否进入精通区\\看习惯，不看背了多少命令}
+
+\section{验证应该从计划阶段就开始设计}
+很多质量问题，不是出在“不会验证”，而是出在“直到结果出来才想起要验证”。更成熟的顺序，是在 \cmd{discuss-phase} 和 \cmd{plan-phase} 时就先回答：
+\begin{itemize}
+  \item 这一阶段最核心的声称（claim）是什么？
+  \item 最低限度需要哪些检查，才能说明这个声称站得住？
+  \item 哪些旧结论在这次修改后必须保持不变？
+  \item 如果验证失败，我应该回退到目标定义、计划，还是执行细节？
+\end{itemize}
+
+一旦这些问题提前被说清楚，后面的 \cmd{verify-work} 就不再是礼节性步骤，而会真的变成“对照事先标准做检查”。
+
+\section{建立一条分层验证链}
+面对复杂项目时，比较稳的做法不是迷信单条验证命令，而是把验证排成一条链。
+
+\begin{longtable}{L{0.18\textwidth}L{0.22\textwidth}L{0.26\textwidth}L{0.22\textwidth}}
+\toprule
+验证层次 & 想回答什么问题 & 更常用的命令或入口 & 最适合的时机 \\
+\midrule
+范围与假设 & 这一阶段到底在声称什么，隐含前提是什么 & \shortstack[l]{\cmd{discuss-phase}、\\\cmdsplit{list-phase-}{assumptions}、\\\cmd{plan-phase}} & 开始执行前。 \\
+量纲与记号 & 公式、单位、符号约定是否自洽 & \cmd{dimensional-analysis}、\cmd{validate-conventions} & 推导刚成形时。 \\
+极限与已知结果 & 在特殊参数、简单极限或已知情形下是否说得通 & \cmd{limiting-cases}、\cmd{compare-results} & 得到第一版结果后。 \\
+数值可靠性 & 结果是不是步长、网格、采样或参数点的假象 & \cmd{numerical-convergence}、\cmd{parameter-sweep}、\cmd{sensitivity-analysis} & 数值结果出现后。 \\
+修改后的稳健性 & 新修正有没有把以前对的部分带坏 & \cmd{regression-check}、\cmd{verify-work} & 每次重要修改后。 \\
+对外说服力 & 这些结果是否足以支撑写作、评审或对外比较 & \cmd{peer-review}、\cmd{compare-experiment}、\cmd{arxiv-submission} 前的核查 & 对外发布前。 \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}
+精通者常见的习惯，不是“把所有验证都堆到最后”，而是让每一层验证尽量在最早能发现问题的地方就介入。
+\end{tipbox}
+
+\section{为每个 phase 写一份“验证合同”}
+你可以把“验证合同”理解成一份极简但非常有用的内部约定。它不一定非要有正式模板，但至少应该把下面五件事说清楚：
+\begin{enumerate}
+  \item 这一阶段要成立的核心结论是什么。
+  \item 哪些证据会被用来支撑它。
+  \item 哪些失败信号一出现，就说明不能继续往下讲。
+  \item 哪些旧结果在本阶段之后必须依然成立。
+  \item 本阶段结束时，哪些文档、脚本、图表或记录必须被留下。
+\end{enumerate}
+
+如果你愿意，也可以用一句非常朴素的话来概括它：
+\begin{quote}
+我准备证明什么；我准备怎么检查；如果检查不过，我准备回到哪一步重做。
+\end{quote}
+
+\section{什么时候该用 \cmd{observe}、\cmd{trace}、\cmd{decisions}、\cmd{pause-work}}
+一旦项目拉长，真正贵的东西往往不是算力，而是\term{上下文恢复成本}。下面这组工具，就是用来对付这个问题的。
+
+\begin{longtable}{L{0.22\textwidth}L{0.28\textwidth}L{0.3\textwidth}}
+\toprule
+工具 & 更适合记录什么 & 它最能帮你避免什么 \\
+\midrule
+\cmd{decisions} & 为什么选了某个方法、配置或路线图调整 & 过几天回来以后忘记当初为什么这么选。 \\
+\cmd{gpd observe} & 项目层面发生过哪些关键事件 & 只剩聊天记忆，没有结构化台账。 \\
+\cmd{gpd trace} & 某个 plan 当时具体是怎么跑的 & 出问题时无法回看局部执行细节。 \\
+\cmd{pause-work} / \cmd{resume-work} & 暂停与恢复时的 handoff 信息 & 每次中断后都要重新考古上下文。 \\
+\bottomrule
+\end{longtable}
+
+\section{假设分支不是越多越好}
+\cmd{branch-hypothesis} 很强大，但它真正适合的是下面这三类场景：
+\begin{itemize}
+  \item 两种方法背后的假设彼此排斥，必须并行保留证据链。
+  \item 下一步代价很高，你不想直接在主线上豪赌。
+  \item 你明确知道最后要用 \cmd{compare-branches} 进行比较，而不是只是“随便试试”。
+\end{itemize}
+
+相反，如果只是一个零散想法、一条小待办，或者一个可以在当前 phase 内局部验证的小修正，它往往更像 \cmd{add-todo}、\cmd{quick} 或正常计划修订的工作，而不值得专门开分支。
+
+\section{判断自己是否开始进入“精通区”}
+你不需要把 61 条命令全背下来，才算开始精通。更实用的判断标准通常是下面这些：
+\begin{enumerate}
+  \item 你能分清一个问题是在 runtime、模型、工作流还是研究产物层出错。
+  \item 你会在改配置前先定义目标，在改配置后主动做回归检查。
+  \item 你接手已有项目时，第一反应是盘点证据与状态，而不是立刻执行。
+  \item 你已经形成“先设计验证，再执行”的习惯。
+  \item 你能把决策、暂停、追踪和回退都纳入同一条长期研究主线。
+\end{enumerate}
+
+\begin{recapbox}
+从熟练到精通，关键不在于记住更多命令，而在于你是否已经把验证、记录、配置变更、分支试验和长期维护变成一套有纪律的研究习惯。
+\end{recapbox}
+
+\begin{notebox}
+如果你想把这些习惯直接落成可复用材料，可以继续看附录 \ref{app:troubleshooting-matrix}、附录 \ref{app:verification-templates} 和附录 \ref{app:expert-checklists}。
+\end{notebox}
+
+\chapter{常见问题与排错}\label{ch:faq}
+\begin{summarybox}
+初学者遇到问题并不说明你做错了什么，很多报错都只是环境、路径、前缀或配置没有对齐。本章的任务是把最常见的几类故障先分门别类，让你知道应该先查哪里。
+\end{summarybox}
+\chaptermindmap{常见问题与排错}
+  {命令跑不起来\\先查 runtime、目录、前缀}
+  {help 和别人截图不同\\环境或版本差异}
+  {为什么前缀不同\\GPD 运行在不同 runtime 中}
+  {为什么升级要谨慎\\main 可能比 release 更前沿}
+  {为什么模型 / API 会影响使用\\工作流与模型是两层}
+  {怎样卸载\\移除环境配置不等于删项目痕迹}
+
+\section{命令为什么跑不起来}
+\begin{itemize}
+  \item 你没有在系统终端中安装和启动对应的运行环境。
+  \item 你混用了不同运行环境的命令前缀。
+  \item 你当前所在目录不是你以为的那个项目目录。
+  \item 运行环境本身的模型或 API 侧没有配置好。
+  \item 你在一个尚未初始化的项目里使用了 project-required 命令。
+\end{itemize}
+
+排查顺序建议尽量简单：
+\begin{enumerate}
+  \item 先确认自己正在用哪个运行环境。
+  \item 再确认 help 命令是否正常。
+  \item 再确认当前目录是否正确。
+  \item 最后再去看更深层的模型与配置问题。
+\end{enumerate}
+
+\section{为什么 help 命令和别人截图不一样}
+这通常有三类原因：
+\begin{itemize}
+  \item 你们用的运行环境不同。
+  \item 你们装的版本不同。
+  \item 对方可能使用了 README 没覆盖到的更高阶配置，或者采用了不同的安装范围。
+\end{itemize}
+
+只要你当前的 help 输出来自官方支持的命令体系，并且能正常识别，就不必因为“和截图不完全一样”而过度紧张。
+
+\section{为什么不同运行环境的前缀不同}
+因为 GPD 是安装在不同 AI 运行环境里的，而不是自己替代这些运行环境的独立聊天界面。官方 README 已经明确给出了四种支持的运行环境及其不同命令前缀，所以这不是异常，而是设计本身的一部分。
+
+\begin{tipbox}
+排错时先问自己：“我现在到底是在 Claude Code、Codex、Gemini CLI 还是 OpenCode 里？”只要这件事搞清楚，一半的前缀问题都会自动消失。
+\end{tipbox}
+
+\section{为什么升级要谨慎}
+官方 README 明确说明：普通安装通常会固定在对应的标签版本（tagged release），而 \cmd{--upgrade} 会从 GitHub 最新的 \cmd{main} 源码升级。这意味着升级后你拿到的可能是比当前公开版本更前沿、也更可能变化的版本。
+
+所以谨慎的原因并不是“升级一定不好”，而是：
+\begin{itemize}
+  \item 帮助信息可能变化。
+  \item 某些行为细节可能变化。
+  \item 教程截图或旧笔记可能与你当前环境不完全一致。
+\end{itemize}
+
+\section{为什么模型或 API 配置会影响使用}
+GPD 只负责工作流这一层；真正执行模型推理的，仍然是你所使用运行环境背后的模型能力。如果这一层没有准备好，GPD 就像接好了仪表盘，却还没有发动机。
+
+\section{怎样卸载}
+根据官方 README，可以使用：
+\begin{lstlisting}[style=shellstyle]
+npx -y get-physics-done --uninstall
+\end{lstlisting}
+
+README 还说明，等价的子命令形式
+\begin{lstlisting}[style=shellstyle]
+npx -y get-physics-done uninstall
+\end{lstlisting}
+
+也能工作，并且可以配合运行环境与安装范围标志（scope）使用，做非交互式卸载。
+
+但要特别注意官方 README 的边界说明：卸载只会把 GPD 从所选运行环境的配置里移除，\term{不会删除项目中的 \filefmt{.gpd/} 产物，也不会自动清理共享的 \filefmt{\textasciitilde/.gpd} 文件}。如果你要做彻底清理，需要在确认已从所有运行环境卸载后，再手动处理这些目录。
+
+\begin{recapbox}
+排错时，先查运行环境、前缀、目录，再查模型和配置；卸载时，先区分“从运行环境配置中移除”和“彻底删除所有项目痕迹”不是一回事。
+\end{recapbox}
+
+\chapter{一页速查}\label{ch:cheatsheet}
+\begin{summarybox}
+如果前面的大部分内容你都已经看过，这一章就是你的“随手查表页”。它不会替代正文，但能帮你在真正工作时快速回忆最常用的路径和命令。
+\end{summarybox}
+\chaptermindmap{一页速查}
+  {新项目最短路径\\安装到验证一条线}
+  {已有项目最短路径\\先 map 再 progress}
+  {常见目录与文件\\PROJECT、STATE、config 等}
+  {最常用命令\\启动、规划、执行、验证}
+  {跨运行环境前缀\\Claude、Codex、OpenCode}
+  {常见报错检查项\\先环境再项目再配置}
+
+\section{新项目最短路径}
+\begin{lstlisting}[style=shellstyle]
+npx get-physics-done
+codex
+$gpd-help
+$gpd-new-project
+$gpd-discuss-phase 1
+$gpd-plan-phase 1
+$gpd-execute-phase 1
+$gpd-verify-work 1
+\end{lstlisting}
+
+\section{已有项目最短路径}
+\begin{lstlisting}[style=shellstyle]
+npx get-physics-done
+codex
+$gpd-help
+cd your-project
+$gpd-map-research .
+$gpd-progress
+$gpd-discuss-phase 1
+$gpd-plan-phase 1
+\end{lstlisting}
+
+\section{常见目录与文件速查}
+\begin{longtable}{p{0.28\textwidth}p{0.54\textwidth}}
+\toprule
+路径或文件 & 先记住什么 \\
+\midrule
+\filefmt{.gpd/PROJECT.md} & 项目主题与研究方向。 \\
+\filefmt{.gpd/REQUIREMENTS.md} & 要求、边界和验收标准。 \\
+\filefmt{.gpd/ROADMAP.md} & 里程碑与阶段主线。 \\
+\filefmt{.gpd/STATE.md} & 当前状态与上下文恢复入口。 \\
+\filefmt{.gpd/config.json} & 项目级模型 profile 与 tier 设置位置。 \\
+\filefmt{.gpd/observability/} & 项目级 observability 记录。 \\
+\filefmt{.gpd/traces/} & plan 级 trace 记录。 \\
+\bottomrule
+\end{longtable}
+
+\section{最常用命令速查}
+\begin{longtable}{L{0.28\textwidth}L{0.54\textwidth}}
+\toprule
+命令 & 用途 \\
+\midrule
+\cmd{help} & 查看当前运行环境下可用的 GPD 命令。 \\
+\cmd{new-project} & 新建研究项目。 \\
+\cmd{map-research} & 映射已有项目。 \\
+\cmd{discuss-phase N} & 讨论某个阶段（phase）的边界。 \\
+\cmd{plan-phase N} & 生成某个阶段（phase）的详细计划。 \\
+\cmd{execute-phase N} & 执行该阶段（phase）。 \\
+\cmd{verify-work [phase]} & 做验证检查。 \\
+\cmd{progress} & 查看当前进度并获取下一步建议。 \\
+\cmd{write-paper} & 从研究产物组织论文草稿。 \\
+\cmd{peer-review} & 对稿件和支撑材料做系统审视。 \\
+\bottomrule
+\end{longtable}
+
+\section{跨运行环境前缀速查}
+这一节不是让你死记硬背，而是为了在你切换截图、教程和运行环境时，能立刻找到对应命令写法。需要特别说明的是：\term{help} 的写法来自官方 README 的明确说明；其余命令通常遵循同样的前缀规律，但若你当前版本的实际表现略有差异，应以 \cmd{help} 输出为准。
+
+\begin{longtable}{L{0.22\textwidth}L{0.56\textwidth}}
+\toprule
+运行时 & 通常前缀规律 \\
+\midrule
+Claude Code / Gemini CLI & 通常写作 \cmd{/gpd:<command>}，例如 \cmd{/gpd:plan-phase 1}。 \\
+Codex & 通常写作 \cmd{\$gpd-<command>}，例如 \cmd{\$gpd-plan-phase 1}。 \\
+OpenCode & 通常写作 \cmd{/gpd-<command>}，例如 \cmd{/gpd-plan-phase 1}。 \\
+\bottomrule
+\end{longtable}
+
+三个最常见例子如下：
+
+\begin{longtable}{L{0.2\textwidth}L{0.22\textwidth}L{0.18\textwidth}L{0.22\textwidth}}
+\toprule
+命令语义 & Claude Code / Gemini CLI & Codex & OpenCode \\
+\midrule
+查看帮助 & \cmd{/gpd:help} & \cmd{\$gpd-help} & \cmd{/gpd-help} \\
+新建项目 & \cmdsplit{/gpd:new-}{project} & \cmdsplit{\$gpd-new-}{project} & \cmdsplit{/gpd-new-}{project} \\
+规划第 1 阶段 & \cmd{/gpd:plan-phase 1} & \cmd{\$gpd-plan-phase 1} & \cmd{/gpd-plan-phase 1} \\
+\bottomrule
+\end{longtable}
+
+\section{常见报错与检查项}
+\begin{longtable}{p{0.36\textwidth}p{0.46\textwidth}}
+\toprule
+现象 & 先检查什么 \\
+\midrule
+help 命令不被识别 & 是否在正确运行环境中；是否安装成功。 \\
+命令前缀和教程不一样 & 先确认运行环境是否不同。 \\
+项目命令跑不起来 & 当前目录里是否已有正确初始化的 GPD 项目。 \\
+输出和别人的截图不同 & 先看版本、运行环境和配置差异。 \\
+卸载后文件还在 & README 已说明卸载不会自动删除 \filefmt{.gpd/} 与共享目录。 \\
+\bottomrule
+\end{longtable}
+
+\begin{recapbox}
+真正工作时，你最常回看的通常不是长篇解释，而是“我现在该用哪条命令”“我该先看哪个文件”“出错时先查什么”。
+\end{recapbox}

@@ -1,0 +1,173 @@
+\chapter{扩展命令与项目维护}\label{ch:extended-commands}
+\begin{summarybox}
+前面的命令已经足够你跑通第一轮项目，但 GPD 真正适合长周期研究的地方，往往藏在这些“第二梯队命令”里。它们不是每次都要用，却能在你需要改路线、补验证、恢复上下文、做参数扫描或修复项目状态时，明显减少混乱。
+\end{summarybox}
+\chaptermindmap{扩展命令与项目维护}
+  {规划前探索\\discover、research-phase}
+  {路线图维护\\add、insert、revise、merge}
+  {会话恢复与待办\\resume、pause、todo、decisions}
+  {假设分支\\branch-hypothesis、compare-branches}
+  {专项验证与分析\\derive、debug、sweep、convergence}
+  {展示导出与自愈\\export、slides、health、sync-state}
+
+\section{规划前的探索与澄清}
+这一组命令适合放在“我知道自己要研究什么，但还没想好怎么正式规划”这个阶段使用。
+
+\begin{longtable}{L{0.24\textwidth}L{0.22\textwidth}L{0.18\textwidth}L{0.2\textwidth}}
+\toprule
+命令 & 什么时候特别值得想起它 & 最简理解 & 容易忽略的点 \\
+\midrule
+\cmd{research-phase N} & 你已经有 phase 编号，但还没想清具体方法 & 先做阶段研究，再决定如何规划 & 官方 README 也明确提醒：多数情况下还是先回到 \cmd{plan-phase} 主线。 \\
+\cmdsplit{list-phase-}{assumptions N} & 你怀疑模型已经在偷偷补默认前提 & 先把隐含假设摊开来看 & 它的价值不是产出结果，而是减少“带着错前提往下走”。 \\
+\cmd{discover} & 你还处在方法、文献或思路摸底阶段 & 做一次探索式预研 & 比起正式 phase，更适合“先摸路再定路”。 \\
+\cmd{show-phase N} & 你只想看某一个 phase 的现状，而不想翻全项目 & 定点查看某阶段的产物与状态 & 很适合隔几天回来时快速恢复局部上下文。 \\
+\cmd{explain [concept]} & 你卡在概念、符号或方法理解上 & 让 GPD 在项目上下文中解释一个概念 & 它偏解释，不直接替代计划或执行。 \\
+\cmd{literature-review [topic]} & 你需要对某个研究主题先摸清已有工作 & 做结构化文献综述与问题梳理 & 它更像研究前置工作，不等于已经开始正式写论文。 \\
+\bottomrule
+\end{longtable}
+
+\begin{notebox}
+官方 README 还区分了 projectless、project-aware 和 project-required 三类上下文要求。像 \cmd{discover}、\cmd{explain}、\cmd{literature-review} 这类命令，通常比 \cmd{plan-phase} 或 \cmd{write-paper} 更适合在“项目尚未完全成型”时先用来摸清方向。
+\end{notebox}
+
+\subsection*{怎样区分 \cmd{discuss-phase}、\cmd{research-phase} 和 \cmd{discover}}
+\begin{itemize}
+  \item \cmd{discuss-phase N} 更像“把这一阶段的边界讲清楚”。
+  \item \cmd{research-phase N} 更像“先替这一阶段做一轮方法调研”。
+  \item \cmd{discover} 更像“还在摸索题目、方法或切入点时的探索模式”。
+\end{itemize}
+
+如果你已经明确自己就是要做第 3 阶段，但方法还没想清，往往会先想到 \cmd{research-phase 3}；如果你连“这个题目值不值得拆 phase”都还没想明白，\cmd{discover} 往往更自然。
+
+\section{路线图与里程碑维护}
+真正做起项目后，最容易被忽略的一件事是：路线图本身也需要维护。GPD 提供的这组命令，就是用来处理“计划变了，但不想把项目搞乱”的场景。
+
+\begin{longtable}{L{0.24\textwidth}L{0.2\textwidth}L{0.18\textwidth}L{0.22\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 最容易误用的地方 \\
+\midrule
+\cmd{add-phase} & 当前里程碑后面还要继续接阶段 & 在路线图末尾追加 phase & 不要把它当成“临时记一下想法”的 todo。 \\
+\cmd{insert-phase} & 现有阶段之间突然冒出一块必须插入的工作 & 在中间插入一个小数 phase & 很适合 urgent patch，不适合滥用成处处都是小数 phase。 \\
+\cmd{remove-phase} & 未来某阶段已经确认不做了 & 删除后续 phase 并重排编号 & 只适合处理未来工作，不适合拿来抹掉已完成历史。 \\
+\cmd{revise-phase} & 某阶段做完了，但结果需要正式修订替换 & 创建替代 phase 进行修订 & 比直接硬改旧记录更能保留研究痕迹。 \\
+\cmd{merge-phases} & 两个阶段其实高度重合，不值得分开维护 & 把结果并回更合适的 phase & 合并前先确认验证和结论不会被冲淡。 \\
+\cmd{new-milestone} & 你准备进入新的大目标周期 & 开启新里程碑 & 它关心的是大阶段切换，而不是普通 phase 追加。 \\
+\cmd{complete-milestone} & 某个里程碑已经基本收束 & 归档当前里程碑并准备下一段工作 & 更像“阶段性收官”，不是随手点一下的礼节。 \\
+\cmd{audit-milestone} & 你想知道一个里程碑到底算不算真的完成 & 对照原目标做里程碑审计 & 非常适合投稿前或交付前做一次。 \\
+\cmd{plan-milestone-gaps} & 审计发现还有明显缺口 & 专门补一轮 closing phases & 它的意义是补洞，不是重写整个路线图。 \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}
+如果你发现自己总想用 \cmd{add-phase} 记录一切新想法，往往说明这件事更像 \cmd{add-todo} 的工作，而不是路线图层级的变更。
+\end{tipbox}
+
+\section{会话恢复、待办与决策记录}
+长周期项目最怕的不是“不会做”，而是“过几天回来以后已经忘了自己当时为什么这么做”。下面这些命令专门用来保住上下文。
+
+\begin{longtable}{L{0.24\textwidth}L{0.2\textwidth}L{0.18\textwidth}L{0.22\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 你该期待它帮你解决什么 \\
+\midrule
+\cmd{suggest-next} & 你知道项目没结束，但不确定下一步最值钱的动作 & 给出更有优先级感的下一步建议 & 它帮你排序，不替你取消判断。 \\
+\cmd{resume-work} & 隔了一段时间回到项目 & 恢复上次上下文 & 很适合连续几天断断续续推进。 \\
+\cmd{pause-work} & 今天先做到这里，但不想让下次接手很痛苦 & 留下暂停时的上下文交接 & 相当于给未来的自己写一句靠谱的 handoff。 \\
+\cmd{add-todo} & 冒出一个想法，但还不值得改路线图 & 先收进 todo & 这条命令甚至可以比正式项目更早想到。 \\
+\cmd{check-todos} & 想从零散想法里捡一条继续做 & 回看待办并挑一条推进 & 它帮你整理 backlog，不负责自动执行。 \\
+\cmd{decisions} & 想知道项目曾经为什么做过某个选择 & 查累计决策记录 & 对复盘、写作和与合作者对齐都很有帮助。 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{为什么 \cmd{pause-work} 很值钱}
+很多人以为真正重要的只有推导、数值和论文。可一旦项目跨度拉长，\term{上下文恢复成本} 常常会悄悄变得很高。\cmd{pause-work} 的价值，就是把“我现在做到哪了、接下来最自然该做什么”明确留住，让你下次回来不是从一团聊天记录里重新考古。
+
+\section{假设分支与比较}
+有些时候，你不是在“继续同一条主线”，而是在问“另一种办法会不会更好”。这时就不要把它硬塞进同一条记录里。
+
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 要特别注意什么 \\
+\midrule
+\cmd{branch-hypothesis} & 你想并行试一个替代思路 & 开一条假设分支去验证备选方案 & 非常适合“主线先别动，我先试试另一种做法”。 \\
+\cmd{compare-branches} & 两条分支都各自有结果了 & 并排比较不同假设的产物与结论 & 真正价值在于比较依据，而不是简单宣布输赢。 \\
+\bottomrule
+\end{longtable}
+
+\begin{notebox}
+假设分支不是为了制造更多复杂度，而是为了避免“不同思路全混在同一条主线里，最后谁也说不清到底哪条结论对应哪种假设”。
+\end{notebox}
+
+\section{专项推导、调试与验证}
+这一组命令适合你已经知道“要查哪一类问题”时使用。你可以把 \cmd{verify-work} 看成总入口，把下面这些命令看成更有针对性的放大镜。
+
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 最适合解决哪类焦虑 \\
+\midrule
+\cmd{derive-equation} & 关键方程推导必须一步一步讲清楚 & 做严格推导并随步验证 & “这一步到底是怎么算出来的？” \\
+\cmd{debug} & 结果前后打架、报错或明显不对劲 & 开一轮系统调试 & “我知道哪里怪，但还不知道问题根在哪。” \\
+\cmdsplit{dimensional-}{analysis} & 先想做最基本的物理自检 & 全面查量纲 & “公式读起来像对，但单位是不是已经炸了？” \\
+\cmd{limiting-cases} & 结果需要经受极限检验 & 系统看极限情形 & “在特殊参数下，它还说得通吗？” \\
+\cmdsplit{numerical-}{convergence} & 数值结果看起来敏感或不稳定 & 做收敛性检查 & “这个结果是真的，还是网格/步长假象？” \\
+\cmd{compare-experiment} & 理论结果要和实验或观测对照 & 做理论-实验比较 & “它不仅能算出来，还和现实沾边吗？” \\
+\cmdsplit{validate-}{conventions} & 你怀疑不同 phase 的记号和约定漂了 & 查约定一致性 & “前后符号是不是已经偷偷换过了？” \\
+\cmd{regression-check} & 你改了项目后担心旧结论被破坏 & 做回归复核 & “这次修正有没有把以前对的部分带坏？” \\
+\bottomrule
+\end{longtable}
+
+\begin{errorbox}
+这些命令越“专项”，越不适合拿来替代整体工作流。它们的正确位置通常是：当你已经知道要核查哪一类风险时，用它们做更细的检查，而不是跳过项目主线直接只做碎片化命令。
+\end{errorbox}
+
+\section{定量分析与结果比较}
+如果你的问题已经进入“参数怎么扫、误差怎么传、哪个方案更稳”的阶段，下面这些命令会很有帮助。
+
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 典型用途 \\
+\midrule
+\cmd{parameter-sweep} & 你想系统扫描参数空间 & 做参数扫描并聚合结果 & 先看趋势，而不是只盯一个参数点。 \\
+\cmdsplit{sensitivity-}{analysis} & 你想知道到底哪些参数最重要 & 看敏感性排序 & 帮你把精力集中在真正关键的量上。 \\
+\cmd{error-propagation} & 结果的不确定性会层层传递 & 跟踪误差传播 & 特别适合多步计算链条。 \\
+\cmd{compare-results} & 你需要比较不同方法、基线或产物 & 做结果对比并给出判断 & 可用于“新方法是否真比旧方法更好”。 \\
+\bottomrule
+\end{longtable}
+
+\section{展示、导出与知识沉淀}
+研究不只是在做，还包括把结果讲清楚、留存下来、方便以后复用。
+
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 更自然的使用时机 \\
+\midrule
+\cmd{graph} & 想看 phase 依赖关系是否清楚 & 画依赖图 & 项目开始变复杂之后。 \\
+\cmd{slides} & 你准备做汇报或组会展示 & 从项目产物生成演示材料 & 比从空白页手搓更省力。 \\
+\cmd{export} & 想把研究结果导出成 HTML、LaTeX 或 ZIP & 做成可交付格式 & 很适合与写作、归档或分享配合。 \\
+\cmd{error-patterns} & 想回看项目里积累过哪些常见错误模式 & 查看错误模式库 & 对排错和复盘都很有帮助。 \\
+\cmd{record-insight} & 想把一条学习或经验明确记下来 & 记录项目洞见 & 很适合把“这次学到什么”沉淀成资产。 \\
+\bottomrule
+\end{longtable}
+
+\section{项目维护与自愈}
+当项目运行了一阵子以后，真正麻烦的往往不是命令本身，而是状态文件、补丁、历史记录和升级后的连锁变化。下面这些命令更像“保养工具”。
+
+\begin{longtable}{L{0.22\textwidth}L{0.22\textwidth}L{0.2\textwidth}L{0.24\textwidth}}
+\toprule
+命令 & 适用场景 & 最简理解 & 一个很实用的提醒 \\
+\midrule
+\cmd{compact-state} & \filefmt{STATE.md} 越写越长、越来越难读 & 压缩历史状态记录 & 更像整理，不是删历史。 \\
+\cmd{sync-state} & \filefmt{STATE.md} 与底层状态信息看起来已经不一致 & 同步状态文件 & 尤其适合手改过文件后的补救。 \\
+\cmd{undo} & 最近一次 GPD 操作明显不合适 & 回滚上一轮操作 & 先确认你是真的想撤回最近一步。 \\
+\cmd{update} & 想更新 GPD 本体并查看变更 & 升级并看 changelog & 升级前最好先知道自己为何而升。 \\
+\cmd{reapply-patches} & 升级后本地补丁被冲掉了 & 重新应用本地修改 & 特别适合维护过自定义改动的用户。 \\
+\cmd{health} & 你怀疑项目结构、状态或配置整体不太健康 & 做健康检查并尝试修复 & 它通常是“先跑一遍再说”的好起点。 \\
+\bottomrule
+\end{longtable}
+
+\begin{tipbox}
+如果你已经分不清现在该跑 \cmd{sync-state}、\cmd{undo} 还是 \cmd{health}，一个很保守的顺序往往是：先 \cmd{health} 看整体，再决定是否要同步状态，最后才考虑回滚最近一步。
+\end{tipbox}
+
+\begin{recapbox}
+这些扩展命令最值得你记住的不是名字本身，而是它们分别守在哪些“容易失控”的环节：前期摸底、路线图变更、上下文恢复、专项验证、定量分析、结果展示和项目维护。只要你能把命令和场景对应起来，真正需要它们时就不会手忙脚乱。
+\end{recapbox}

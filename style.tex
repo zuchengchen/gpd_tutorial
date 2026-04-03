@@ -1,0 +1,324 @@
+\usepackage[
+  a4paper,
+  inner=2.8cm,
+  outer=2.35cm,
+  top=2.65cm,
+  bottom=2.9cm,
+  headheight=23pt,
+  headsep=0.75cm,
+  footskip=0.95cm
+]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{listings}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{xurl}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=gpdaccent,
+  urlcolor=gpdrust,
+  citecolor=gpdaccent,
+  pdftitle={Get Physics Done 从入门到精通},
+  pdfauthor={Codex 与用户协作生成}
+}
+
+\definecolor{gpdink}{HTML}{17324D}
+\definecolor{gpdaccent}{HTML}{315B84}
+\definecolor{gpdgold}{HTML}{B88746}
+\definecolor{gpdrust}{HTML}{A85B3D}
+\definecolor{gpdgreen}{HTML}{426A55}
+\definecolor{gpdred}{HTML}{99444A}
+\definecolor{gpdpaper}{HTML}{F7F3ED}
+\definecolor{gpdmist}{HTML}{EEF3F6}
+\definecolor{gpdline}{HTML}{D7CFC3}
+\definecolor{gpdslate}{HTML}{6E7882}
+
+\urlstyle{same}
+\setstretch{1.16}
+\setlength{\emergencystretch}{1.2em}
+
+\lstdefinestyle{shellstyle}{
+  backgroundcolor=\color{gpdpaper},
+  basicstyle=\ttfamily\small,
+  frame=single,
+  framerule=0.6pt,
+  framesep=8pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.8em,
+  xrightmargin=0.3em,
+  aboveskip=1.1em,
+  belowskip=1.1em,
+  keywordstyle=\color{gpdaccent},
+  commentstyle=\color{gpdslate},
+  rulecolor=\color{gpdline}
+}
+
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\pathfmt}[1]{\texttt{#1}}
+\newcommand{\envfmt}[1]{\texttt{#1}}
+\newcommand{\filefmt}[1]{\texttt{#1}}
+\newcommand{\cmdsplit}[2]{\shortstack[l]{\cmd{#1}\\\cmd{#2}}}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newif\ifgpdappendix
+\gpdappendixfalse
+\pretocmd{\mainmatter}{\gpdappendixfalse}{}{}
+\pretocmd{\appendix}{\gpdappendixtrue}{}{}
+\newcommand{\gpdchapterlabel}{%
+  \ifgpdappendix
+    附录 \thechapter
+  \else
+    第\thechapter 章
+  \fi
+}
+
+\tcbset{
+  gpdtitle/.style={
+    boxrule=0pt,
+    arc=1.4mm,
+    left=6pt,
+    right=6pt,
+    top=3pt,
+    bottom=3pt
+  },
+  gpdcallout/.style={
+    enhanced,
+    breakable,
+    boxrule=0.65pt,
+    arc=2.2mm,
+    left=7pt,
+    right=7pt,
+    top=8pt,
+    bottom=7pt,
+    before skip=1.0em,
+    after skip=1.0em,
+    fonttitle=\bfseries,
+    coltitle=white,
+    attach boxed title to top left={xshift=8pt,yshift=-2mm}
+  }
+}
+
+\newtcolorbox{tipbox}{
+  gpdcallout,
+  colback=gpdmist,
+  colframe=gpdaccent!80!black,
+  boxed title style={gpdtitle,colback=gpdaccent},
+  title=提示,
+}
+
+\newtcolorbox{notebox}{
+  gpdcallout,
+  colback=gpdgold!10!white,
+  colframe=gpdgold!85!black,
+  boxed title style={gpdtitle,colback=gpdgold!88!black},
+  title=注意,
+}
+
+\newtcolorbox{errorbox}{
+  gpdcallout,
+  colback=gpdred!7!white,
+  colframe=gpdred,
+  boxed title style={gpdtitle,colback=gpdred},
+  title=常见错误,
+}
+
+\newtcolorbox{termbox}{
+  gpdcallout,
+  colback=gpdgreen!8!white,
+  colframe=gpdgreen,
+  boxed title style={gpdtitle,colback=gpdgreen},
+  title=术语解释,
+}
+
+\newtcolorbox{summarybox}{
+  gpdcallout,
+  colback=gpdpaper,
+  colframe=gpdgold!80!black,
+  boxed title style={gpdtitle,colback=gpdgold!88!black},
+  title=一句话先懂版,
+}
+
+\newtcolorbox{recapbox}{
+  gpdcallout,
+  colback=black!2,
+  colframe=gpdink!55,
+  boxed title style={gpdtitle,colback=gpdink},
+  title=你现在应该记住什么,
+}
+
+\newtcolorbox{chaptermapbox}{
+  enhanced,
+  boxrule=0.65pt,
+  arc=2.2mm,
+  left=8pt,
+  right=8pt,
+  top=10pt,
+  bottom=8pt,
+  before skip=1.0em,
+  after skip=1.0em,
+  fonttitle=\bfseries,
+  coltitle=white,
+  colback=gpdmist!65!white,
+  colframe=gpdaccent!75!black,
+  boxed title style={gpdtitle,colback=gpdaccent},
+  attach boxed title to top left={xshift=8pt,yshift=-2mm},
+  title=本章思维导图,
+}
+
+\tikzset{
+  gpdmindcenter/.style={
+    draw=gpdaccent!85!black,
+    fill=white,
+    rounded corners=2.4mm,
+    line width=0.9pt,
+    align=center,
+    font=\bfseries\small,
+    text width=3.5cm,
+    minimum height=1.15cm,
+    inner sep=6pt
+  },
+  gpdmindnode/.style={
+    draw=gpdline!75!black,
+    fill=gpdpaper,
+    rounded corners=2mm,
+    line width=0.7pt,
+    align=center,
+    font=\small,
+    text width=2.8cm,
+    minimum height=0.95cm,
+    inner sep=5pt
+  },
+  gpdmindedge/.style={
+    draw=gpdaccent!78,
+    line width=0.8pt,
+    line cap=round
+  }
+}
+
+\newcommand{\gpdmapbranch}[3]{%
+  \ifstrempty{#3}{}{%
+    \node[gpdmindnode] (#1) at #2 {#3};
+    \draw[gpdmindedge] (center) -- (#1);
+  }%
+}
+
+\newcommand{\chaptermindmap}[7]{%
+  \begin{chaptermapbox}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[gpdmindcenter] (center) at (0,0) {#1};
+    \gpdmapbranch{gpdmmone}{(-4.15,1.9)}{#2}
+    \gpdmapbranch{gpdmmtwo}{(0,3.0)}{#3}
+    \gpdmapbranch{gpdmmthree}{(4.15,1.9)}{#4}
+    \gpdmapbranch{gpdmmfour}{(-4.15,-1.9)}{#5}
+    \gpdmapbranch{gpdmmfive}{(0,-3.0)}{#6}
+    \gpdmapbranch{gpdmmsix}{(4.15,-1.9)}{#7}
+  \end{tikzpicture}
+  \end{chaptermapbox}
+}
+
+\setlist[itemize]{leftmargin=2.1em,itemsep=0.45em,topsep=0.55em}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=0.45em,topsep=0.55em}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{2em}
+\setlength{\LTpre}{0.7em}
+\setlength{\LTpost}{1.1em}
+\setlength{\extrarowheight}{2pt}
+\AtBeginEnvironment{longtable}{%
+  \small
+  \setlength{\tabcolsep}{5.5pt}%
+  \renewcommand{\arraystretch}{1.22}%
+  \rowcolors{2}{gpdpaper}{white}%
+}
+\AtEndEnvironment{longtable}{\hiderowcolors}
+
+\setcounter{tocdepth}{2}
+
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {\raggedright%
+   \colorbox{gpdaccent}{%
+     \parbox[c][2.55em][c]{8.1em}{\centering\color{white}\Large\bfseries \gpdchapterlabel}}}
+  {1.15em}
+  {\raggedright\Huge\bfseries\color{gpdink}}
+  [\vspace{0.9em}\color{gpdaccent!35}\titlerule]
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont}
+  {\raggedright\color{gpdgold}\rule{5.8em}{0.9pt}}
+  {0.9em}
+  {\raggedright\Huge\bfseries\color{gpdink}}
+  [\vspace{0.75em}\color{gpdaccent!28}\titlerule]
+
+\titleformat{\section}
+  {\Large\bfseries\color{gpdink}}
+  {\thesection}
+  {0.8em}
+  {}
+  [\vspace{0.3em}\color{gpdline}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{gpdaccent}}
+  {\thesubsection}
+  {0.75em}
+  {}
+
+\titlespacing*{\chapter}{0pt}{0pt}{2.8em}
+\titlespacing*{\section}{0pt}{1.8em}{0.9em}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.7em}
+
+\titlecontents{chapter}
+  [0pt]
+  {\addvspace{0.85em}\bfseries\color{gpdink}}
+  {\contentslabel{4.6em}}
+  {}
+  {\color{black!28}\titlerule*[0.65pc]{.}\contentspage}
+
+\titlecontents{section}
+  [4.6em]
+  {\small\color{gpdaccent}}
+  {\contentslabel{2.6em}}
+  {}
+  {\color{black!22}\titlerule*[0.65pc]{.}\contentspage}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!55}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{gpdaccent}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gpdline}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{gpdaccent}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\makeatletter
+\renewcommand{\chaptermark}[1]{%
+  \markboth{%
+    \ifnum\value{chapter}>0
+      \gpdchapterlabel\quad #1%
+    \else
+      #1%
+    \fi
+  }{}%
+}
+\makeatother
+
+\renewcommand{\contentsname}{目录}

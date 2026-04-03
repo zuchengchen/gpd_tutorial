@@ -1,0 +1,861 @@
+\appendix
+
+\chapter{术语表}
+\chaptermindmap{术语表}
+  {GPD\\研究工作流系统}
+  {运行环境\\runtime 承载命令}
+  {phase / milestone\\项目层级词汇}
+  {verify\\结果检查与复核}
+  {wave\\按依赖分批推进}
+  {profile / tier\\工作风格与能力档位}
+\begin{longtable}{p{0.22\textwidth}p{0.7\textwidth}}
+\toprule
+术语 & 解释 \\
+\midrule
+GPD & Get Physics Done，面向物理研究的开源 AI 协作与工作流系统。 \\
+运行环境（runtime） & 承载 GPD 命令与智能体工作流的运行环境，例如 Codex、Claude Code 等。 \\
+阶段（phase） & 研究阶段。一个较大的研究目标通常会被拆成多个阶段依次推进。 \\
+验证（verify） & 对结果进行检查、交叉验证或一致性确认，而不是只看模型“说得像不像”。 \\
+里程碑（milestone） & 项目中的较大研究检查点，例如一次投稿、一次修订周期或一个结果包。 \\
+波次（wave） & 阶段执行内部的分批顺序；同一波次中的计划通常依赖关系较少。 \\
+研究模式（profile） & GPD 的研究工作风格预设，例如更偏理论、数值、审查或写作。 \\
+模型档位（tier） & 模型能力档位，官方 README 使用 tier-1、tier-2、tier-3 三档。 \\
+\bottomrule
+\end{longtable}
+
+\chapter{完整命令总表}\label{app:full-command-reference}
+\chaptermindmap{完整命令总表}
+  {怎样读这张表\\先区分语义与前缀}
+  {启动与规划\\new-project 到 plan-phase}
+  {执行与路线图\\execute、quick、milestone}
+  {进度、会话、待办\\progress、pause、todo}
+  {验证、分析、写作\\verify、review、export}
+  {展示、维护、\cmd{gpd} CLI\\graph、health、validate}
+本附录根据官方 README 中截至 2026 年 3 月 30 日核对到的 \term{Full Command Reference（61 条运行环境内命令）} 与 \term{Advanced CLI Utilities} 整理。若你的本地环境比当前公开 release 更前沿，请优先以当前运行环境中的 \cmd{help --all} 或等效帮助输出为准。
+
+\section{怎样读这张表}
+下面大多数命令都采用“去掉运行环境前缀后的中性写法”，也就是暂时省略 Claude Code / Gemini CLI 的 \cmd{/gpd:}、Codex 的 \cmd{\$gpd-}、OpenCode 的 \cmd{/gpd-}，只保留命令语义本身。真正输入时，请换回你当前运行环境对应的前缀。若想看这些命令该在什么情境下使用，优先回到第 \ref{ch:commands} 章、第 \ref{ch:extended-commands} 章、第 \ref{ch:advanced} 章、第 \ref{ch:paper} 章，以及后面的“高级配置与运行环境实战”“接管已有项目与复杂项目维护”“验证设计、可观测性与专家工作法”几章。
+
+\section{项目启动与规划}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{new-project} & 初始化一个新研究项目，并从起点收集项目上下文。 \\
+\cmd{map-research} & 映射已有研究目录、代码、文稿与开放问题。 \\
+\cmd{discuss-phase N} & 在正式规划前，把第 N 阶段的目标、边界和验证目标先说清楚。 \\
+\cmd{research-phase N} & 先对第 N 阶段做调研，再决定如何落成计划。 \\
+\cmd{list-phase-assumptions N} & 把模型对某个 phase 的隐含假设显式列出来。 \\
+\cmd{discover} & 在方向、方法或文献尚未完全确定时做探索式预研。 \\
+\cmd{show-phase N} & 定点查看某个 phase 的状态、产物和结果。 \\
+\cmd{plan-phase N} & 为第 N 阶段生成正式计划与验证循环。 \\
+\bottomrule
+\end{longtable}
+
+\section{执行与快速模式}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{execute-phase N} & 执行第 N 阶段的全部计划，并按 wave 推进。 \\
+\cmd{derive-equation} & 对关键方程做严格推导并在过程中随步验证。 \\
+\cmd{quick} & 用更轻量的工作流完成一个较小研究任务。 \\
+\bottomrule
+\end{longtable}
+
+\section{路线图与里程碑}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{add-phase} & 在当前里程碑末尾追加一个 phase。 \\
+\cmd{insert-phase} & 在两个已有 phase 之间插入一个小数 phase。 \\
+\cmd{remove-phase} & 删除未来 phase，并重排后续编号。 \\
+\cmd{revise-phase} & 为一个已完成 phase 建立正式修订版本。 \\
+\cmd{merge-phases} & 把两个 phase 的结果重新合并。 \\
+\cmd{new-milestone} & 开启一个新的里程碑周期。 \\
+\cmd{complete-milestone} & 归档当前里程碑，并为下一轮工作做准备。 \\
+\cmd{audit-milestone} & 对照原始目标审计某个里程碑是否真正完成。 \\
+\cmd{plan-milestone-gaps} & 根据审计结果补出 closing gaps 所需的 phases。 \\
+\bottomrule
+\end{longtable}
+
+\section{进度、会话与待办}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{progress} & 查看项目状态并获得下一步建议。 \\
+\cmd{suggest-next} & 给出当前最值得优先推进的下一步。 \\
+\cmd{resume-work} & 恢复上一轮研究上下文。 \\
+\cmd{pause-work} & 在暂停时留下结构化 handoff。 \\
+\cmd{add-todo} & 把当前想到的任务或想法先记入 todo。 \\
+\cmd{check-todos} & 查看待办并挑一条继续推进。 \\
+\cmd{decisions} & 查阅项目累计决策与理由。 \\
+\bottomrule
+\end{longtable}
+
+\section{验证、调试与分析}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{verify-work [phase]} & 对当前或指定 phase 做物理一致性验证。 \\
+\cmd{debug} & 对研究中的错误、冲突和异常做系统调试。 \\
+\cmd{dimensional-analysis} & 审核量纲与单位是否自洽。 \\
+\cmd{limiting-cases} & 系统检查极限情形是否合理。 \\
+\cmd{numerical-convergence} & 检查数值结果是否真正收敛。 \\
+\cmd{compare-experiment} & 把理论结果与实验或观测做对照。 \\
+\cmd{validate-conventions} & 检查跨 phase 的符号和约定是否一致。 \\
+\cmd{regression-check} & 在修改后回头复核旧结论是否被破坏。 \\
+\cmd{parameter-sweep} & 对参数空间做系统扫描。 \\
+\cmd{sensitivity-analysis} & 分析哪些参数最影响结果。 \\
+\cmd{error-propagation} & 跟踪误差和不确定性如何层层传递。 \\
+\cmd{compare-results} & 比较不同方法、结果、基线或产物。 \\
+\bottomrule
+\end{longtable}
+
+\section{写作、文献与发布}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{write-paper} & 从已有研究产物组织论文草稿。 \\
+\cmd{peer-review} & 在项目内部对稿件与支撑材料做阶段式同行评审。 \\
+\cmd{respond-to-referees} & 结构化回应审稿意见并推动修订。 \\
+\cmd{arxiv-submission} & 校验并打包 arXiv 投稿材料。 \\
+\cmd{literature-review} & 对某个研究主题做结构化文献综述。 \\
+\bottomrule
+\end{longtable}
+
+\section{分支、展示与知识沉淀}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{branch-hypothesis} & 为备选方案创建一条假设分支。 \\
+\cmd{compare-branches} & 并排比较不同假设分支的结果。 \\
+\cmd{explain} & 在项目语境或独立语境下解释一个物理概念。 \\
+\cmd{graph} & 可视化 phase 依赖与项目结构。 \\
+\cmd{slides} & 从项目结果生成汇报或展示材料。 \\
+\cmd{export --format html|latex|zip|all} & 把研究结果导出为指定格式。 \\
+\cmd{error-patterns} & 查看项目中累积的错误模式。 \\
+\cmd{record-insight} & 记录一条项目洞见、经验或模式。 \\
+\bottomrule
+\end{longtable}
+
+\section{配置与维护}
+\begin{longtable}{L{0.32\textwidth}L{0.5\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{settings} & 配置 GPD 的工作流开关、档位和偏好。 \\
+\cmd{set-profile PROFILE} & 切换研究 profile，例如理论、数值、审查或写作。 \\
+\cmd{compact-state} & 压缩 \filefmt{STATE.md} 历史内容，保持可读性。 \\
+\cmd{sync-state} & 同步 \filefmt{STATE.md} 与底层状态数据。 \\
+\cmd{undo} & 回滚最近一次 GPD 操作。 \\
+\cmd{update} & 更新 GPD 并显示 changelog。 \\
+\cmd{reapply-patches} & 升级后重新应用本地补丁。 \\
+\cmd{health} & 做项目健康检查，并在可能时尝试自动修复。 \\
+\cmd{help} & 查看当前环境中的命令帮助与使用指南。 \\
+\bottomrule
+\end{longtable}
+
+\section{高级 \cmd{gpd} CLI 子命令速览}
+这一组命令是在系统终端里直接运行 \cmd{gpd ...}，而不是在 AI 运行环境里加 \cmd{/gpd:} 或 \cmd{\$gpd-} 前缀。
+
+\subsection*{验证类}
+\begin{longtable}{L{0.38\textwidth}L{0.44\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{gpd validate consistency} & 做跨 phase 一致性与项目健康核查。 \\
+\cmd{gpd validate command-context COMMAND} & 判断某条命令在当前目录里是否允许执行。 \\
+\cmd{gpd validate project-contract FILE} & 校验项目范围契约文件。 \\
+\cmd{gpd validate review-contract COMMAND} & 查看某个审稿或发布流程的结构化契约。 \\
+\cmd{gpd validate review-preflight COMMAND} & 在正式评审或发布前做前置检查。 \\
+\cmd{gpd validate paper-quality FILE} & 用结构化清单评估稿件质量。 \\
+\cmd{gpd validate plan-contract PLAN.md} & 校验计划文件的 contract 与前言块。 \\
+\cmd{gpd validate summary-contract SUMMARY.md} & 校验 summary 文件与 contract 的对应关系。 \\
+\cmd{gpd validate verification-contract VERIFICATION.md} & 校验 verification 文件与 contract 的对应关系。 \\
+\cmd{gpd validate review-ledger FILE} & 校验 staged peer review 的问题账本。 \\
+\cmd{gpd validate referee-decision FILE} & 校验审稿决策是否满足硬门槛。 \\
+\cmd{gpd validate reproducibility-manifest FILE} & 校验复现实验清单是否达到 review-ready。 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{可观测性与追踪}
+\begin{longtable}{L{0.38\textwidth}L{0.44\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{gpd observe sessions} & 列出 observability 会话记录。 \\
+\cmd{gpd observe show} & 按过滤条件查看 observability 事件。 \\
+\cmd{gpd observe event CATEGORY NAME} & 手动追加一条结构化 observability 事件。 \\
+\cmd{gpd trace start PHASE PLAN} & 为某个计划启动局部 trace。 \\
+\cmd{gpd trace log EVENT} & 向当前 trace 追加事件。 \\
+\cmd{gpd trace stop} & 结束当前 trace 会话。 \\
+\cmd{gpd trace show} & 查看 trace 事件。 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{论文骨架生成}
+\begin{longtable}{L{0.38\textwidth}L{0.44\textwidth}}
+\toprule
+命令 & 最简说明 \\
+\midrule
+\cmd{gpd paper-build [PAPER-CONFIG.json]} & 根据论文配置生成标准 manuscript scaffold 与相关清单。 \\
+\bottomrule
+\end{longtable}
+
+\chapter{配置项索引}
+\chaptermindmap{配置项索引}
+  {\cmd{model\_profile}\\当前研究模式}
+  {\cmd{model\_overrides}\\运行环境映射}
+  {\cmd{tier-1}\\最高能力档位}
+  {\cmd{tier-2} / \cmd{tier-3}\\平衡与节省档位}
+  {runtime 键名\\claude、codex、gemini、opencode}
+  {}
+\begin{longtable}{L{0.28\textwidth}L{0.5\textwidth}}
+\toprule
+配置项 & 作用 \\
+\midrule
+\cmd{model\_profile} & 记录当前项目采用的研究模式（profile）。 \\
+\cmd{model\_overrides} & 为不同运行环境指定模型档位到具体模型的映射。 \\
+\cmd{tier-1} & 最高能力档位。 \\
+\cmd{tier-2} & 平衡默认档位。 \\
+\cmd{tier-3} & 更快或更省的档位。 \\
+\cmd{claude-code} / \cmd{codex} / \cmd{gemini} / \cmd{opencode} & 官方 README 中说明的可用运行环境键名。 \\
+\bottomrule
+\end{longtable}
+
+\chapter{给不同阶段读者的进一步学习建议}
+\chaptermindmap{给不同阶段读者的\\进一步学习建议}
+  {终端与目录感\\先把 pwd、ls、cd 用稳}
+  {把 GPD 当工作流\\别只当提示词技巧}
+  {最朴素的验证习惯\\量纲、极限、依据}
+  {Git 留痕\\版本也是研究上下文}
+  {最低限度的 LaTeX 能力\\敢看敢改文稿}
+  {高级配置与长期维护\\health、trace、profile}
+如果你读完这份教程后，觉得“主线我已经看懂了，但还想继续补到更熟练甚至更接近精通”，这其实是很正常的下一步。GPD 本身建立在好几层能力之上：终端、文件系统、运行环境、模型配置、研究方法、验证设计、版本留痕与 LaTeX 写作。你完全不需要一次学完，但可以按下面这条梯度继续补。
+
+\section{第一优先级：终端与目录感}
+先把下面这些概念练熟，会立刻减少大部分初学者错误：
+\begin{itemize}
+  \item 什么是当前目录
+  \item \cmd{pwd}、\cmd{ls}、\cmd{cd} 在做什么
+  \item 路径是如何表示文件位置的
+\end{itemize}
+
+只要这一层稳了，你在安装、映射已有项目、切换目录时都会轻松很多。
+
+\section{第二优先级：把 GPD 当作工作流，而不是提示词技巧}
+如果你把 GPD 理解成“更厉害的提示词模板”，你会越来越困惑；如果你把它理解成“组织研究过程的一套方法”，很多设计就会突然合理起来。
+
+这一层最值得反复问自己的问题是：
+\begin{itemize}
+  \item 我现在是在定义问题、做计划、执行，还是验证？
+  \item 这个阶段（phase）的边界到底够不够清楚？
+  \item 我留下了哪些可回看的产物？
+\end{itemize}
+
+\section{第三优先级：最朴素的研究验证习惯}
+哪怕你暂时还不会很正式的物理验证方法，也可以先培养下面这些习惯：
+\begin{itemize}
+  \item 看到公式先问量纲是否对。
+  \item 看到结论先问极限情形是否合理。
+  \item 看到复杂输出先问“它依据了什么”。
+  \item 看到漂亮结果先问“有没有可能只是看起来像对”。
+\end{itemize}
+
+很多人从“会用”走向“用好”的真正转折点，就发生在这里。
+
+\section{第四优先级：Git 与版本留痕}
+如果你想继续往精通方向走，Git 几乎一定会变成你的朋友。你不需要立刻学到很复杂，但至少建议补下面几件事：
+\begin{itemize}
+  \item 看懂 \cmd{git status} 在说什么
+  \item 知道什么叫工作区是否干净
+  \item 学会在高风险修改前留下版本锚点
+  \item 理解“提交记录也是研究上下文的一部分”
+\end{itemize}
+
+一旦项目开始进入假设分支、配置切换、里程碑修订或论文大改阶段，没有版本留痕会让你非常被动。
+
+\section{第五优先级：最低限度的 LaTeX 阅读与修改能力}
+你不需要先成为 LaTeX 专家，但至少建议学会：
+\begin{itemize}
+  \item 看懂 \cmd{\textbackslash chapter}、\cmd{\textbackslash section}、\cmd{\textbackslash begin\{itemize\}} 这类基本结构
+  \item 会运行 XeLaTeX 编译
+  \item 知道报错大致会出现在什么位置
+\end{itemize}
+
+这样当你以后用 \cmd{write-paper}、\cmd{export --format latex} 或 \cmd{gpd paper-build} 时，就不会觉得“文档生成出来了，但我完全不敢碰”。
+
+\section{第六优先级：高级配置与长期维护}
+当你已经能稳定跑通项目后，下一步最值得补的往往不是更多命令名，而是下面这些判断能力：
+\begin{itemize}
+  \item 什么情况下值得切换 profile
+  \item 怎样保守地调整 tier 与项目级配置
+  \item 什么时候该先 \cmd{health}，什么时候该 \cmd{sync-state} 或 \cmd{regression-check}
+  \item 怎样用 \cmd{observe}、\cmd{trace}、\cmd{decisions} 和 \cmd{pause-work} 降低长期维护成本
+\end{itemize}
+
+\section{给第一次真正开项目的读者}
+如果你准备第一次真正拿 GPD 跑一个项目，建议从这三类题目里选：
+\begin{enumerate}
+  \item 一个你已经学过、但还没系统整理过的经典小模型。
+  \item 一个验证点很清楚的小推导问题。
+  \item 一个阶段边界非常容易描述的小数值实验。
+\end{enumerate}
+
+不建议一上来就选“我想做一个大而全的新研究方向综述并顺手写完论文”这种任务。不是因为 GPD 不能帮你，而是因为第一次练习最重要的是学会节奏，不是挑战极限。
+
+\section{给准备进入精通区的读者}
+如果你已经能稳定跑通一两个项目，下面这几种练习会特别有帮助：
+\begin{enumerate}
+  \item 主动接管一个不是你自己从零创建的已有项目，并完整做一次 \cmd{map-research}、\cmd{progress}、\cmd{show-phase}、\cmd{health} 体检。
+  \item 选一个 phase，事先写出它的验证合同，再去执行和验证，而不是等结果出来后再补理由。
+  \item 做一次明确的配置变更实验，只改一类变量，并记录变更前后差异。
+  \item 在一周以上的项目里，持续使用 \cmd{decisions}、\cmd{pause-work}、\cmd{resume-work} 或 trace 记录，体验它们如何降低恢复成本。
+\end{enumerate}
+
+\begin{recapbox}
+从入门走到精通，靠的不是一次记住所有命令，而是几层能力逐步叠起来：目录感、工作流感、验证感、版本留痕能力、配置判断能力，以及长期维护复杂项目的耐心和纪律。
+\end{recapbox}
+
+\chapter{配置示例附录}\label{app:config-examples}
+\begin{summarybox}
+本附录不是想告诉你“哪份配置永远正确”，而是给出几种足够保守、足够容易理解的起点。真正重要的不是机械照抄，而是看懂：为什么这个项目形态更适合这个 profile，为什么配置修改应该小步进行。
+\end{summarybox}
+\chaptermindmap{配置示例附录}
+  {怎样读这些示例\\只看已确认的键}
+  {理论推导起点\\deep-theory}
+  {探索型项目\\exploratory}
+  {数值与参数扫描\\numerical}
+  {写作与审查冲刺\\review / paper-writing}
+  {最小实验法\\一次只改一类变量}
+
+\section{怎样读这些示例}
+本附录中的示例只使用本书前文已经明确介绍过的键：
+\begin{itemize}
+  \item \cmd{model\_profile}
+  \item \cmd{model\_overrides}
+  \item 运行环境键名中的 \cmd{codex}
+  \item \cmd{tier-1}、\cmd{tier-2}、\cmd{tier-3}
+\end{itemize}
+
+为了避免臆造更多尚未在正文中确认的配置项，下面所有例子都尽量保持最小化。你真正修改时，应优先以当前版本的官方 README、当前运行环境中的 \cmd{help} 输出，以及项目实际目标为准。
+
+\section{示例一：理论推导优先的保守起点}
+适用场景：
+\begin{itemize}
+  \item 当前项目主要是理论推导、公式整理和验证设计。
+  \item 你希望优先把关键结论与验证做稳。
+  \item 你已经知道任务不是纯摸路，而是要认真做严肃推进。
+\end{itemize}
+
+\begin{lstlisting}[style=shellstyle]
+{
+  "model_profile": "deep-theory",
+  "model_overrides": {
+    "codex": {
+      "tier-1": "gpt-5.4",
+      "tier-2": "gpt-5.4-mini",
+      "tier-3": "gpt-5.4-nano"
+    }
+  }
+}
+\end{lstlisting}
+
+你可以先这样理解这份配置：
+\begin{itemize}
+  \item profile 告诉 GPD：当前项目更偏理论推导和严肃分析。
+  \item tier 映射则提供一套较清楚的能力梯度，让关键节点能有更强支撑。
+  \item 这份配置最大的优点，是清楚、保守、容易回退。
+\end{itemize}
+
+\section{示例二：前期摸路与方法探索项目}
+适用场景：
+\begin{itemize}
+  \item 你还在摸题目、摸方法、摸边界。
+  \item 你现在最需要的是发散、比较思路、暴露隐含假设。
+  \item 你暂时还不想过早把项目锁进一种过于刚性的推进节奏。
+\end{itemize}
+
+\begin{lstlisting}[style=shellstyle]
+{
+  "model_profile": "exploratory"
+}
+\end{lstlisting}
+
+这类配置的意义，不在于“更简单所以更初级”，而在于：\term{当问题还没定义稳时，过早上复杂覆盖配置，反而容易把排障难度一起抬高。}
+
+\section{示例三：数值与参数扫描项目}
+适用场景：
+\begin{itemize}
+  \item 当前阶段更偏参数扫描、收敛性检查、敏感性分析和结果比较。
+  \item 你想让项目整体工作风格更贴近数值研究。
+  \item 你准备把高档位更多留给方案设计、结果解释和结论判断，而不是每个批量环节。
+\end{itemize}
+
+\begin{lstlisting}[style=shellstyle]
+{
+  "model_profile": "numerical",
+  "model_overrides": {
+    "codex": {
+      "tier-1": "gpt-5.4",
+      "tier-2": "gpt-5.4-mini",
+      "tier-3": "gpt-5.4-nano"
+    }
+  }
+}
+\end{lstlisting}
+
+\begin{tipbox}
+很多数值项目真正浪费资源的地方，不是“没有更强模型”，而是把高能力消耗在了本可以模板化或批量化处理的环节。数值项目更值得把高能力留给设计和解释。
+\end{tipbox}
+
+\section{示例四：写作、审查与交付冲刺}
+适用场景：
+\begin{itemize}
+  \item 你已经有一批研究产物，正在向论文、内部评审或正式交付靠近。
+  \item 你最在意的是论证完整性、表述准确性和过度宣称风险。
+  \item 这个阶段比起“继续发散”，更需要“收束、审查、组织”。
+\end{itemize}
+
+\begin{lstlisting}[style=shellstyle]
+{
+  "model_profile": "review",
+  "model_overrides": {
+    "codex": {
+      "tier-1": "gpt-5.4",
+      "tier-2": "gpt-5.4-mini",
+      "tier-3": "gpt-5.4-nano"
+    }
+  }
+}
+\end{lstlisting}
+
+如果你已经明显进入论文组织阶段，也可以把 profile 调整到 \cmd{paper-writing}，但更成熟的做法通常是：\term{先分清自己当前最缺的是写作组织，还是结果审查。} 如果主要风险在过度宣称、论证漏洞与验证薄弱，\cmd{review} 往往更自然；如果主要任务是把已经相对稳定的结果组织成论文结构，\cmd{paper-writing} 会更顺。
+
+\section{配置修改时的最小实验法}
+不管你采用上面哪种示例，都建议用下面这套顺序：
+\begin{enumerate}
+  \item 先给这次修改写一句目标，例如“让 phase 3 的理论推导讨论更稳”。
+  \item 一次只改一类变量，先改 profile 或先改 tier，不要一起大改。
+  \item 先在一个小 phase 或短任务上试，不要直接推到整个项目。
+  \item 试完立刻回看状态，并做最小验证。
+  \item 结果变差就回退，别在坏配置上继续叠加。
+\end{enumerate}
+
+\begin{recapbox}
+配置示例的真正价值，不是给你一个“标准答案”，而是帮你建立一种更成熟的节奏：先理解任务形态，再做小步配置试验，再用验证和回退兜底。
+\end{recapbox}
+
+\chapter{已有项目接管完整案例}\label{app:takeover-case}
+\begin{summarybox}
+这一案例的目标不是展示“多炫的命令组合”，而是演示一个成熟接管流程的节奏：先确认目录和版本状态，再让 GPD 理解项目，再盘点证据，再决定是继续推进、补验证，还是正式修订已有阶段。
+\end{summarybox}
+\chaptermindmap{已有项目接管完整案例}
+  {案例背景\\弱阻尼振子项目}
+  {第一轮体检\\先 map、progress、health}
+  {观察结果怎么读\\看证据链是否站稳}
+  {接手后的决策分叉\\继续、补证据、修订}
+  {第二天的稳妥动作\\discuss、plan、verify}
+  {案例真正想教什么\\别带错上下文前冲}
+
+\section{案例背景}
+假设你接手的是一个弱阻尼简谐振子研究目录。这个项目不是你从零创建的，目录里已经有一部分脚本、文稿和 \filefmt{.gpd/} 产物，但你并不知道现在到底推进到了哪一步。
+
+目录大致像这样：
+\begin{lstlisting}[style=shellstyle]
+damped-oscillator-study/
+  .gpd/
+    PROJECT.md
+    REQUIREMENTS.md
+    ROADMAP.md
+    STATE.md
+    config.json
+  notes/
+    derivation.md
+    conventions.md
+  scripts/
+    scan_damping.py
+  figures/
+    energy_decay.pdf
+  paper/
+    draft.tex
+\end{lstlisting}
+
+你当前最想知道的是三件事：
+\begin{itemize}
+  \item 项目真正的主目标是什么。
+  \item phase 2 到底是真的完成了，还是只是“看起来差不多”。
+  \item 我接下来该继续 phase 3，还是先把 phase 2 的证据补齐。
+\end{itemize}
+
+\section{第一轮体检：先不要急着执行}
+第一天最自然的顺序通常是：
+\begin{lstlisting}[style=shellstyle]
+pwd
+ls
+git status
+$gpd-map-research .
+$gpd-progress
+$gpd-show-phase 2
+$gpd-list-phase-assumptions 2
+$gpd-health
+gpd validate consistency
+\end{lstlisting}
+
+这几步分别在回答什么问题：
+\begin{itemize}
+  \item \cmd{pwd}、\cmd{ls}：我是不是在正确目录里，目录结构看起来像不像一个真实项目。
+  \item \cmd{git status}：工作区干不干净，是否已经存在未解释改动。
+  \item \cmd{map-research}：让 GPD 先给出总体地图，而不是我自己瞎猜。
+  \item \cmd{progress}：系统认为当前项目推进到了哪里。
+  \item \cmd{show-phase 2}：把怀疑最多的 phase 单独拎出来看。
+  \item \cmd{list-phase-assumptions 2}：看 phase 2 有没有偷偷背着一堆未说清的前提。
+  \item \cmd{health} 与 \cmd{gpd validate consistency}：从项目结构和跨阶段一致性的角度做总巡检。
+\end{itemize}
+
+\section{第一轮观察结果应该怎么读}
+假设你看到了下面这种情况：
+\begin{itemize}
+  \item \filefmt{PROJECT.md} 说项目目标是“从无阻尼模型扩展到弱阻尼，并检查能量衰减与近似范围”。
+  \item \filefmt{ROADMAP.md} 里 phase 2 被描述成“建立弱阻尼近似与能量衰减形式”。
+  \item \filefmt{STATE.md} 看起来像是“phase 2 已基本完成，准备进入 phase 3 的数值扫描”。
+  \item 但你发现 \filefmt{notes/conventions.md} 对阻尼符号和 \filefmt{paper/draft.tex} 里的写法并不完全一致。
+  \item \cmd{list-phase-assumptions 2} 暴露出 phase 2 默认假设“阻尼足够弱，因此高阶项忽略不影响能量衰减结论”，但这个假设在现有阶段文档里并没有被明确写出。
+\end{itemize}
+
+这时，一个成熟的判断通常不是“既然 STATE 说差不多完成，那我先去 phase 3 吧”，而是：
+\begin{quote}
+phase 2 的主线方向大概率没错，但证据链还不够稳，尤其是约定一致性和关键假设显式化还需要补。
+\end{quote}
+
+\section{接手后的决策分叉}
+遇到这种情况时，通常有三种不同强度的处理方式：
+
+\begin{longtable}{L{0.22\textwidth}L{0.26\textwidth}L{0.28\textwidth}}
+\toprule
+处理方式 & 什么时候更合适 & 你真正想解决什么 \\
+\midrule
+直接继续 phase 3 & phase 2 的结论和验证都已经足够稳 & 项目主线没有明显断裂，只差继续推进。 \\
+先补 phase 2 的讨论与验证 & 主方向没问题，但假设、约定或验证记录还不够扎实 & 你想先把证据链补齐，再放心进入后续阶段。 \\
+正式修订 phase 2 & 旧阶段结论的表达、边界或关键检查明显需要替换 & 你需要的是可追踪修订，而不是偷偷把旧痕迹抹掉。 \\
+\bottomrule
+\end{longtable}
+
+在这个案例里，更自然的选择通常是第二种：先把 phase 2 的假设、约定和验证补稳，再决定是否需要正式修订。
+
+\section{第二天的更稳妥动作}
+如果你决定先补 phase 2，第二天的节奏可以是：
+\begin{lstlisting}[style=shellstyle]
+$gpd-discuss-phase 2
+$gpd-plan-phase 2
+$gpd-verify-work 2
+$gpd-pause-work
+\end{lstlisting}
+
+这里的重点不在于“把 phase 2 从头再做一遍”，而在于：
+\begin{itemize}
+  \item 把关键假设重新说清楚。
+  \item 让验证目标明确写回计划。
+  \item 检查旧结论是否仍成立。
+  \item 在当天收工时留下清楚的 handoff。
+\end{itemize}
+
+等你下次回来，再通过
+\begin{lstlisting}[style=shellstyle]
+$gpd-resume-work
+$gpd-progress
+\end{lstlisting}
+恢复上下文，就不会重新陷入“我上次到底怀疑的是哪一块”的状态。
+
+\section{这个案例真正想教你的是什么}
+\begin{enumerate}
+  \item 接管已有项目时，最贵的错误不是“多花一天”，而是“带着错上下文继续推进两周”。
+  \item \filefmt{STATE.md} 很重要，但它不是绝对真相；真正可信的是状态、路线图、约定文档和实际产物一起构成的证据链。
+  \item 一旦发现 phase 的方向大体没错，但证据链没立稳，优先想到的往往应是补讨论、补验证、补约定，而不是立刻开新阶段。
+  \item \cmd{pause-work} 和 \cmd{resume-work} 对接管型项目尤其值钱，因为它们能把临时调查变成可持续推进的主线。
+\end{enumerate}
+
+\begin{recapbox}
+完整接管案例最重要的收获是：先让项目说清自己，再决定你要替它做什么。没有这一步，后面再熟练的命令操作也很容易建立在错上下文上。
+\end{recapbox}
+
+\chapter{排障矩阵}\label{app:troubleshooting-matrix}
+\begin{summarybox}
+排障真正困难的地方，往往不是“不会查”，而是问题一出来就把所有层都混成一团。本附录提供一张偏实战的排障矩阵，帮助你先判断故障更像属于哪一层，再决定第一步应该查什么。
+\end{summarybox}
+\chaptermindmap{排障矩阵}
+  {按层看问题\\runtime、模型、工作流、产物}
+  {最小排障顺序\\先环境，再项目，再结果}
+  {什么时候该暂停\\别在混乱中继续乱试}
+  {}
+  {}
+  {}
+
+\section{按层看问题}
+\begin{longtable}{L{0.24\textwidth}L{0.18\textwidth}L{0.24\textwidth}L{0.22\textwidth}}
+\toprule
+现象 & 更像哪一层的问题 & 第一步先查什么 & 更自然的下一步 \\
+\midrule
+help 命令不被识别 & 运行环境层 & 你是否真的在正确 runtime 里；前缀是否写对 & 先回到当前运行环境的帮助入口，再判断是否需要重装。 \\
+命令前缀和教程、同事截图不同 & 运行环境层或版本层 & 当前 runtime、当前版本、是否混用了不同环境的写法 & 不要先怀疑项目坏了，先确认“我现在到底在哪个环境里”。 \\
+命令能触发，但真正执行时失败或明显异常 & 模型 / API 层 & 提供商配置、鉴权、网络、端点 & 先查模型侧，再查 GPD 工作流层。 \\
+project-required 命令跑不起来 & GPD 工作流层 & 当前目录里是否已有正确初始化的项目；\filefmt{.gpd/} 是否存在 & 先 \cmd{progress}、\cmd{health}，再决定是否需要重新映射或恢复状态。 \\
+路线图看起来没问题，但产物和当前状态明显对不上 & GPD 工作流层 / 研究产物层 & \filefmt{ROADMAP.md}、\filefmt{STATE.md}、实际脚本和文档是否一致 & 先盘点证据链，再判断是 \cmd{sync-state} 还是要正式修订 phase。 \\
+改完一处以后，旧结论突然不稳了 & 研究产物层 & 最近动了什么、哪些旧验证应该仍成立 & 优先想到 \cmd{regression-check} 与重新验证，而不是只看新输出。 \\
+不同 phase 的符号、参数口径彼此打架 & 研究产物层 & 约定文档、阶段文稿、草稿中的符号是否一致 & 先查 \cmdsplit{validate-}{conventions} 或手工对照约定，再决定是否修订旧阶段。 \\
+项目隔了几天回来完全接不上 & 研究记忆层 & 有没有 \cmd{pause-work}、\cmd{resume-work}、\cmd{decisions}、trace 记录 & 先恢复上下文，不要急着继续执行。 \\
+\bottomrule
+\end{longtable}
+
+\section{最小排障顺序}
+如果你现在一团乱，最保守的顺序通常是：
+\begin{enumerate}
+  \item 先确认运行环境与前缀。
+  \item 再确认当前目录与项目是否正确。
+  \item 再看模型 / API 层有没有明显问题。
+  \item 然后用 \cmd{progress}、\cmd{health}、\cmd{gpd validate consistency} 看项目级体检。
+  \item 最后才进入具体 phase、具体结果、具体验证链的细查。
+\end{enumerate}
+
+\begin{errorbox}
+最常见的排障误区，是一上来就开始重跑执行命令。这样既可能浪费时间，也可能把原本还能复盘的问题现场进一步覆盖掉。
+\end{errorbox}
+
+\section{什么时候应该暂停，而不是继续查}
+下面这些信号出现时，比较成熟的做法往往是先暂停并记录当前状态，而不是继续往下试：
+\begin{itemize}
+  \item 你已经分不清这是 runtime 问题、模型问题还是研究结果问题。
+  \item 你已经连续做了多次配置改动，却没有留下清楚记录。
+  \item 你开始想“先跑一下看看”来代替对当前状态的理解。
+  \item 你知道工作区里有改动，但说不清它们来自哪里。
+\end{itemize}
+
+\begin{recapbox}
+排障矩阵的核心不是让你更快地乱试，而是让你更少把不相干的问题混在一起。先分层，再检查，是复杂项目里最省返工的一种习惯。
+\end{recapbox}
+
+\chapter{验证模板库}\label{app:verification-templates}
+\begin{summarybox}
+模板的价值，不在于让研究变得机械，而在于帮你把真正关键的检查项固定下来，避免每次都凭记忆临场发挥。本附录给出几份可以直接照着改写的简洁模板。
+\end{summarybox}
+\chaptermindmap{验证模板库}
+  {Phase 验证合同\\先写 claim 与出口产物}
+  {极限情形记录\\看特殊参数是否说得通}
+  {数值收敛记录\\区分真实结果与假象}
+  {回归检查记录\\改完别带坏旧结论}
+  {配置变更实验\\对照前后差异}
+  {}
+
+\section{模板一：Phase 验证合同}
+适用场景：
+\begin{itemize}
+  \item 你准备进入一个新 phase。
+  \item 你担心“先做再说”会让验证变成事后补丁。
+  \item 你希望阶段结束时能明确知道什么算通过、什么算失败。
+\end{itemize}
+
+\begin{lstlisting}[style=shellstyle]
+# Phase N Verification Contract
+
+## Phase goal
+- 本阶段准备成立的核心结论：
+
+## Evidence to collect
+- 需要留下的文档 / 脚本 / 图表 / 推导记录：
+
+## Required checks
+- 量纲检查：
+- 极限情形检查：
+- 约定一致性检查：
+- 若有数值部分，需要的收敛性检查：
+
+## Failure signals
+- 出现哪些结果时，说明本阶段不能算通过：
+
+## Regression obligations
+- 哪些旧结论在本阶段之后必须仍然成立：
+
+## Exit artifacts
+- 本阶段结束时必须留下的最终产物：
+\end{lstlisting}
+
+\section{模板二：极限情形检查记录}
+\begin{lstlisting}[style=shellstyle]
+# Limiting Cases Record
+
+## General expression or result
+- 当前要检查的总结果：
+
+## Limiting cases
+- limit 1:
+  - 条件：
+  - 预期应退化到什么：
+  - 实际观察到什么：
+  - 是否通过：
+
+- limit 2:
+  - 条件：
+  - 预期应退化到什么：
+  - 实际观察到什么：
+  - 是否通过：
+
+## Notes
+- 如果某个极限未通过，最可能回退到哪一步：
+\end{lstlisting}
+
+\section{模板三：数值收敛检查记录}
+\begin{lstlisting}[style=shellstyle]
+# Numerical Convergence Record
+
+## Quantity under test
+- 当前观察的量：
+
+## Parameters held fixed
+- 固定参数：
+
+## Resolution or step sweep
+- 网格 / 步长 / 截断参数：
+- 取值列表：
+
+## Observed trend
+- 结果是否趋于稳定：
+- 从哪个范围开始稳定：
+
+## Risk assessment
+- 当前结果更像真实收敛，还是数值假象：
+- 下一步还需要补什么：
+\end{lstlisting}
+
+\section{模板四：回归检查记录}
+\begin{lstlisting}[style=shellstyle]
+# Regression Check Record
+
+## What changed
+- 这次修改了什么：
+
+## Legacy claims that must remain true
+- claim 1:
+- claim 2:
+- claim 3:
+
+## Checks performed
+- 重新验证了哪些旧结果：
+- 使用了哪些命令、脚本或人工检查：
+
+## Result
+- 哪些旧结果仍成立：
+- 哪些旧结果被带坏：
+
+## Action
+- 可以继续推进 / 需要回退 / 需要正式修订 phase：
+\end{lstlisting}
+
+\section{模板五：配置变更实验记录}
+\begin{lstlisting}[style=shellstyle]
+# Configuration Change Experiment
+
+## Goal
+- 这次改配置是为了解决什么问题：
+
+## One variable changed
+- 只改了哪一项：
+
+## Test scope
+- 在哪个 phase / 哪个短任务上试：
+
+## Before vs After
+- 修改前观察：
+- 修改后观察：
+
+## Verification
+- 做了哪些最小验证或回归检查：
+
+## Decision
+- 保留 / 回退 / 继续小步调整：
+\end{lstlisting}
+
+\begin{recapbox}
+模板库真正想帮你节省的，不是打字时间，而是认知负担。越是复杂项目，越值得把“该检查什么、怎么留下证据、失败后回到哪里”这些问题写成固定模板。
+\end{recapbox}
+
+\chapter{专家检查清单}\label{app:expert-checklists}
+\begin{summarybox}
+精通者并不是从不出错，而是更少在低级环节上重复出错。检查清单的意义，就是把那些高频、昂贵、却完全可以预防的失误挡在门外。
+\end{summarybox}
+\chaptermindmap{专家检查清单}
+  {改配置之前\\目标、范围、回退}
+  {接管项目之前\\先看状态与工作区}
+  {进入新 phase 之前\\目标、边界、验证}
+  {里程碑 / 投稿前\\支撑、回归、一致性}
+  {暂停或交接之前\\写清 handoff}
+  {}
+
+\section{清单一：改配置之前}
+\begin{itemize}
+  \item 我能不能用一句话说清这次改配置要解决什么问题？
+  \item 我是不是准备一次改太多东西了？
+  \item 我有没有选好一个足够小的试验范围？
+  \item 我有没有计划好修改后的最小验证动作？
+  \item 如果结果变差，我能不能明确回退？
+\end{itemize}
+
+\section{清单二：接管已有项目之前}
+\begin{itemize}
+  \item 我确认过当前目录和工作区状态了吗？
+  \item 我已经看过 \filefmt{PROJECT.md}、\filefmt{ROADMAP.md}、\filefmt{STATE.md} 了吗？
+  \item 我知道当前真正正在推进的是哪个 phase 吗？
+  \item 我能区分哪些是经过验证的结果，哪些只是草稿吗？
+  \item 我在继续执行前，已经做过至少一轮项目级体检了吗？
+\end{itemize}
+
+\section{清单三：进入新 phase 之前}
+\begin{itemize}
+  \item 这一阶段的目标能不能用一句话说明白？
+  \item 我有没有明确写出“这一阶段暂时不做什么”？
+  \item 核心声称对应的验证项是否已经提前设计？
+  \item 哪些旧结论在本阶段之后必须保持不变？
+  \item 本阶段结束时，我准备留下哪些最终产物？
+\end{itemize}
+
+\section{清单四：准备做里程碑收束、写作或投稿前}
+\begin{itemize}
+  \item 关键结论有没有真的经过验证，而不只是“写得很顺”？
+  \item 约定、符号、参数口径是否跨 phase 保持一致？
+  \item 旧结论在最近修改后是否做过回归检查？
+  \item 文稿中的宣称，是否都能在项目产物中找到支撑？
+  \item 如果现在把项目交给别人，他能不能看懂你为什么得出这些结论？
+\end{itemize}
+
+\section{清单五：暂停或交接之前}
+\begin{itemize}
+  \item 我是否明确记录了“我现在做到哪了”？
+  \item 我是否写清楚“下次最自然的下一步是什么”？
+  \item 哪些问题已经确认，哪些仍在怀疑中？
+  \item 有没有高风险改动还没验证，却容易被未来的自己忘掉？
+  \item 现在停下来时，别人或未来的我能否在十分钟内恢复上下文？
+\end{itemize}
+
+\begin{recapbox}
+专家检查清单的底层逻辑非常朴素：越是昂贵的返工，越值得在最早的节点用几分钟把它预防掉。
+\end{recapbox}
+
+\chapter{编译方法}
+\chaptermindmap{编译方法}
+  {推荐使用 XeLaTeX}
+  {按 XeLaTeX $\rightarrow$ XeLaTeX\\编译两次}
+  {让目录与交叉引用稳定}
+  {}
+  {}
+  {}
+推荐使用 XeLaTeX 编译本教程。若你的编辑器支持多轮编译，可按“XeLaTeX $\rightarrow$ XeLaTeX”的顺序执行两次，以确保目录和交叉引用稳定。
+
+\begin{lstlisting}[style=shellstyle]
+xelatex main.tex
+xelatex main.tex
+\end{lstlisting}

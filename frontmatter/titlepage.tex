@@ -1,0 +1,40 @@
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[gpdpaper] (current page.south west) rectangle (current page.north east);
+
+    \fill[gpdink] ([xshift=1.5cm]current page.south west) rectangle ([xshift=2.18cm]current page.north west);
+    \fill[gpdgold] ([xshift=2.18cm]current page.south west) rectangle ([xshift=2.34cm]current page.north west);
+
+    \draw[gpdline,line width=0.8pt] ([xshift=3.2cm,yshift=-1.8cm]current page.north west)
+      rectangle ([xshift=-1.8cm,yshift=1.8cm]current page.south east);
+    \draw[gpdline,line width=0.75pt] ([xshift=4.2cm,yshift=-2.95cm]current page.north west)
+      -- ([xshift=-2.8cm,yshift=-2.95cm]current page.north east);
+    \draw[gpdline,line width=0.75pt] ([xshift=4.2cm,yshift=3.25cm]current page.south west)
+      -- ([xshift=-2.8cm,yshift=3.25cm]current page.south east);
+  \end{tikzpicture}
+
+  \vspace*{3.05cm}
+  \begin{center}
+    {\small\bfseries\color{gpdaccent}物理科研 AI 工作流教程\par}
+
+    \vspace{2.15cm}
+    {\fontsize{35}{42}\selectfont\bfseries\color{gpdink}Get Physics Done\par}
+    \vspace{0.34cm}
+    {\fontsize{23}{31}\selectfont\bfseries\color{black!88}从入门到精通\par}
+    \vspace{0.72cm}
+    {\color{gpdgold!85!black}\rule{8.8em}{1pt}\par}
+
+    \vspace{1.05cm}
+    {\large\color{black!68}基于 GPD 官方公开信息整理\par}
+  \end{center}
+
+  \vfill
+  \begin{center}
+    \begin{minipage}[t]{0.5\textwidth}
+      \centering
+      \color{black!70}
+      {\normalsize \today\par}
+    \end{minipage}
+  \end{center}
+\end{titlepage}
